@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الدفع — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <style>
+    body { background: var(--color-bg-secondary); }
+    .checkout-wrapper { max-width: 960px; margin: 0 auto; padding: var(--spacing-xl) var(--spacing-md); }
+    .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: var(--spacing-lg); }
+    .card-input-icon { position:relative; }
+    .card-input-icon input { padding-left: 48px; }
+    .card-input-icon .card-type { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:20px; }
+    .trust-badges { display:flex; gap:var(--spacing-md); align-items:center; flex-wrap:wrap; margin-top:var(--spacing-md); }
+    .trust-badge { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--color-text-muted); }
+    .promo-row { display:flex; gap:var(--spacing-sm); }
+    .success-overlay { position:fixed; inset:0; background:var(--color-bg-primary); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:999; text-align:center; }
+    .confetti-emoji { font-size:80px; animation: bounceIn 0.5s ease; margin-bottom:var(--spacing-lg); }
+    @keyframes bounceIn { 0%{transform:scale(0)} 70%{transform:scale(1.1)} 100%{transform:scale(1)} }
+    @media(max-width:768px) { .checkout-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<!-- Success overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="confetti-emoji">🎉</div>
+  <h1 style="font-size:32px;font-weight:900;margin-bottom:var(--spacing-sm);">تمّ الدفع بنجاح!</h1>
+  <p style="color:var(--color-text-muted);margin-bottom:var(--spacing-lg);">مرحباً! يمكنك الآن الوصول لمحتوى الكورس كاملاً.</p>
+  <a href="student/dashboard.html" class="btn btn-primary btn-lg">ابدأ التعلم الآن 🚀</a>
+</div>
+
+<header style="background:var(--color-bg-elevated);border-bottom:1px solid var(--color-border);padding:var(--spacing-md) var(--spacing-xl);display:flex;align-items:center;justify-content:space-between;">
+  <a href="index.html" style="font-size:var(--font-size-lg);font-weight:900;color:var(--color-primary);text-decoration:none;">منصة المعلم</a>
+  <div style="display:flex;align-items:center;gap:6px;font-size:var(--font-size-sm);color:var(--color-text-muted);">🔒 دفع آمن بتشفير SSL</div>
+</header>
+
+<div class="checkout-wrapper">
+  <div style="margin-bottom:var(--spacing-lg);"><a href="index.html" style="color:var(--color-text-muted);font-size:var(--font-size-sm);">← العودة</a></div>
+  <h1 style="font-size:var(--font-size-2xl);font-weight:900;margin-bottom:var(--spacing-lg);">إتمام الشراء</h1>
+
+  <div class="checkout-grid">
+    <!-- Payment Form -->
+    <div>
+      <div class="card mb-md">
+        <div class="card-header"><h2 class="card-title">معلومات الدفع</h2></div>
+
+        <div class="form-group">
+          <label class="form-label required">رقم البطاقة</label>
+          <div class="card-input-icon">
+            <input type="text" class="form-input" id="cardNum" placeholder="١٢٣٤ ٥٦٧٨ ٩٠١٢ ٣٤٥٦" maxlength="19" oninput="formatCard(this)">
+            <div class="card-type" id="cardType">💳</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required">اسم حامل البطاقة</label>
+          <input type="text" class="form-input" placeholder="كما هو مكتوب على البطاقة">
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label required">تاريخ الانتهاء</label>
+            <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
+          </div>
+          <div class="form-group">
+            <label class="form-label required">CVV</label>
+            <div style="position:relative;">
+              <input type="password" class="form-input" placeholder="•••" maxlength="4">
+              <button style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--color-text-muted);" title="رمز التحقق المكون من 3-4 أرقام على ظهر البطاقة">❓</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-wrapper">
+          <div class="toggle"><input type="checkbox" id="saveCard"><div class="toggle-track"></div></div>
+          <label class="toggle-label" for="saveCard">حفظ البطاقة للمرة القادمة</label>
+        </div>
+      </div>
+
+      <!-- Promo Code -->
+      <div class="card mb-md">
+        <div class="card-header"><h2 class="card-title">كود الخصم</h2></div>
+        <div class="promo-row">
+          <input type="text" class="form-input" id="promoInput" placeholder="أدخل كود الخصم" style="flex:1;">
+          <button class="btn btn-outline" onclick="applyPromo()">تطبيق</button>
+        </div>
+        <div id="promoMsg" style="margin-top:var(--spacing-sm);font-size:var(--font-size-sm);"></div>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn btn-primary" style="width:100%;height:52px;font-size:var(--font-size-md);" onclick="processPayment()">
+        🔒 أتمّ الدفع · <span id="finalAmount">٨٥٠ ج.م</span>
+      </button>
+      <div class="trust-badges">
+        <div class="trust-badge">🔒 SSL محمي</div>
+        <div class="trust-badge">💯 ضمان استرداد ١٤ يوم</div>
+        <div class="trust-badge">🛡️ دفع آمن</div>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div>
+      <div class="card" style="position:sticky;top:var(--spacing-lg);">
+        <div class="card-header"><h2 class="card-title">ملخص الطلب</h2></div>
+
+        <!-- Course card -->
+        <div style="padding:var(--spacing-md);background:var(--color-bg-secondary);border-radius:var(--radius-lg);margin-bottom:var(--spacing-lg);display:flex;gap:var(--spacing-md);align-items:center;" id="courseSummaryCard">
+          <div style="width:60px;height:60px;border-radius:var(--radius-md);background:linear-gradient(135deg,#1E3A8A,#0EA5E9);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">📐</div>
+          <div>
+            <div style="font-weight:700;font-size:var(--font-size-sm);" id="checkoutCourseTitle">رياضيات المرحلة الثانوية</div>
+            <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);" id="checkoutCourseMeta">٢٤ جلسة • ٢٤٠ دقيقة</div>
+            <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-warning);margin-top:2px;">★★★★★ <span style="color:var(--color-text-muted);">(4.8)</span></div>
+          </div>
+        </div>
+
+        <!-- Pricing -->
+        <div style="display:flex;flex-direction:column;gap:var(--spacing-sm);border-bottom:1px solid var(--color-border);padding-bottom:var(--spacing-md);margin-bottom:var(--spacing-md);">
+          <div style="display:flex;justify-content:space-between;font-size:var(--font-size-sm);"><span>سعر الكورس</span><span id="origPrice">٨٥٠ ج.م</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:var(--font-size-sm);color:var(--color-success);display:none;" id="discountRow"><span>خصم</span><span id="discountAmt">-٠ ج.م</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:var(--font-size-md);font-weight:900;color:var(--color-text-heading);">
+          <span>الإجمالي</span><span id="totalPrice">٨٥٠ ج.م</span>
+        </div>
+
+        <!-- What's included -->
+        <div style="margin-top:var(--spacing-lg);">
+          <div style="font-size:var(--font-size-xs);font-weight:700;color:var(--color-text-heading);margin-bottom:var(--spacing-sm);">ما تحصل عليه:</div>
+          ${['وصول مدى الحياة للكورس','شهادة إتمام معتمدة','تحليل AI لكل جلسة','دعم مباشر من المعلم'].map(f=>`<div style="display:flex;align-items:center;gap:8px;font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-bottom:4px;">✅ ${f}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get('id') || 'C1';
+const course = DB.getCourse(courseId);
+let discountApplied = false;
+let finalPrice = course?.price || 850;
+
+if (course) {
+  document.getElementById('checkoutCourseTitle').textContent = course.title;
+  document.getElementById('checkoutCourseMeta').textContent = `${course.sessions} جلسة`;
+  document.getElementById('origPrice').textContent = DB.formatCurrency(course.price);
+  document.getElementById('totalPrice').textContent = DB.formatCurrency(course.price);
+  document.getElementById('finalAmount').textContent = DB.formatCurrency(course.price);
+  finalPrice = course.price;
+  document.getElementById('courseSummaryCard').querySelector('div:last-child').querySelector('div').textContent = course.title.substring(0,2);
+}
+
+function formatCard(input) {
+  let v = input.value.replace(/\D/g,'').replace(/(\d{4})(?=\d)/g,'$1 ');
+  input.value = v;
+  const type = document.getElementById('cardType');
+  if (input.value.startsWith('4')) type.textContent = '💙'; // Visa
+  else if (input.value.startsWith('5')) type.textContent = '🟠'; // MC
+  else type.textContent = '💳';
+}
+
+function formatExpiry(input) {
+  let v = input.value.replace(/\D/g,'');
+  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
+  input.value = v;
+}
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim().toUpperCase();
+  const msg = document.getElementById('promoMsg');
+  if (code === 'SAVE20') {
+    discountApplied = true;
+    const discount = Math.round(finalPrice * 0.2);
+    const newPrice = finalPrice - discount;
+    document.getElementById('discountRow').style.display = 'flex';
+    document.getElementById('discountAmt').textContent = '-' + DB.formatCurrency(discount);
+    document.getElementById('totalPrice').textContent = DB.formatCurrency(newPrice);
+    document.getElementById('finalAmount').textContent = DB.formatCurrency(newPrice);
+    msg.innerHTML = '<span style="color:var(--color-success);">✅ تم تطبيق خصم ٢٠٪!</span>';
+    Toast.success('تم تطبيق كود الخصم SAVE20');
+  } else {
+    msg.innerHTML = '<span style="color:var(--color-danger);">❌ كود الخصم غير صحيح</span>';
+  }
+}
+
+function processPayment() {
+  const cardNum = document.getElementById('cardNum').value.replace(/\s/g,'');
+  if (cardNum.length < 16) { Toast.error('يرجى إدخال رقم البطاقة كاملاً'); return; }
+  
+  // Show loading
+  const btn = document.querySelector('button[onclick="processPayment()"]');
+  btn.textContent = '⏳ جاري المعالجة...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    document.getElementById('successOverlay').style.display = 'flex';
+  }, 2000);
+}
+</script>
+</body></html>

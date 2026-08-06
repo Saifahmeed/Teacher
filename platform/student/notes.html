@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملاحظاتي — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .note-card { background:var(--color-bg-secondary); border-radius:var(--radius-lg); padding:var(--spacing-md); cursor:pointer; transition:all 0.2s; border:1px solid transparent; }
+    .note-card:hover { transform:translateY(-2px); border-color:var(--color-border); box-shadow:var(--shadow-sm); }
+    .note-card.active { border-color:var(--color-primary); background:var(--color-bg-elevated); box-shadow:var(--shadow-md); }
+    .note-layout { display:grid; grid-template-columns:300px 1fr; gap:var(--spacing-lg); align-items:start; }
+    .note-editor { background:var(--color-bg-elevated); border:1px solid var(--color-border); border-radius:var(--radius-xl); padding:var(--spacing-xl); min-height:500px; display:flex; flex-direction:column; }
+    .note-title-input { border:none; background:transparent; font-size:var(--font-size-xl); font-weight:900; color:var(--color-text-heading); width:100%; outline:none; margin-bottom:var(--spacing-md); font-family:inherit; }
+    .note-body-input { border:none; background:transparent; font-size:var(--font-size-md); color:var(--color-text-primary); width:100%; outline:none; resize:none; flex:1; font-family:inherit; line-height:1.7; }
+    @media(max-width:768px) { .note-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body data-portal="student"><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon" style="background:var(--gradient-success);">ط</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="my-courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">كورساتي</span></a>
+      <a href="my-exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">اختباراتي</span></a>
+      <a href="notes.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg><span class="sidebar-link-label">ملاحظاتي</span></a>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title">ملاحظاتي</div></div>
+      </div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <a href="../login.html" class="btn btn-ghost btn-sm">خروج</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="note-layout">
+        <div class="card" style="padding:var(--spacing-md); height:calc(100vh - 120px); overflow-y:auto; display:flex; flex-direction:column; gap:var(--spacing-sm);">
+          <button class="btn btn-primary" style="width:100%;margin-bottom:var(--spacing-md);" onclick="newNote()">ملاحظة جديدة +</button>
+          <div id="notesList"></div>
+        </div>
+        <div class="note-editor" id="noteEditor">
+          <input type="text" class="note-title-input" id="noteTitle" placeholder="عنوان الملاحظة...">
+          <textarea class="note-body-input" id="noteBody" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+          <div style="display:flex; justify-content:flex-end; margin-top:var(--spacing-md); gap:var(--spacing-sm);">
+            <button class="btn btn-danger btn-sm" onclick="deleteNote()"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+            <button class="btn btn-primary btn-sm" onclick="saveNote()">حفظ التغييرات</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+let notes = [
+  { id:1, title:'قوانين نيوتن', body:'1. الجسم الساكن يبقى ساكناً...\n2. القوة تساوي الكتلة في التسارع...\n3. لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه.', date:'منذ يومين' },
+  { id:2, title:'تلخيص الفصل الأول', body:'الفصل الأول يتحدث عن النهايات والاشتقاق...', date:'المنصرم' }
+];
+let activeId = 1;
+
+function renderList() {
+  const list = document.getElementById('notesList');
+  if(!notes.length) {
+    list.innerHTML = `<div style="text-align:center;color:var(--color-text-muted);font-size:12px;margin-top:20px;">لا توجد ملاحظات</div>`;
+    document.getElementById('noteEditor').style.opacity = '0.5';
+    document.getElementById('noteEditor').style.pointerEvents = 'none';
+    return;
+  }
+  document.getElementById('noteEditor').style.opacity = '1';
+  document.getElementById('noteEditor').style.pointerEvents = 'auto';
+
+  list.innerHTML = notes.map(n => `
+    <div class="note-card ${n.id===activeId?'active':''}" onclick="selectNote(${n.id})">
+      <div style="font-weight:700;font-size:var(--font-size-sm);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.title||'بدون عنوان'}</div>
+      <div style="font-size:10px;color:var(--color-text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.body}</div>
+    </div>
+  `).join('');
+}
+
+function selectNote(id) {
+  activeId = id;
+  const n = notes.find(x=>x.id===id);
+  if(n) {
+    document.getElementById('noteTitle').value = n.title;
+    document.getElementById('noteBody').value = n.body;
+  }
+  renderList();
+}
+
+function newNote() {
+  const id = Date.now();
+  notes.unshift({ id, title:'', body:'', date:'الآن' });
+  selectNote(id);
+}
+
+function saveNote() {
+  const n = notes.find(x=>x.id===activeId);
+  if(n) {
+    n.title = document.getElementById('noteTitle').value;
+    n.body = document.getElementById('noteBody').value;
+    renderList();
+    Toast.success('تم حفظ الملاحظة');
+  }
+}
+
+async function deleteNote() {
+  const ok = await Modal.confirm({title:'حذف الملاحظة', message:'هل تريد حذف هذه الملاحظة نهائياً؟', confirmText:'حذف', type:'danger'});
+  if(ok) {
+    notes = notes.filter(x=>x.id!==activeId);
+    if(notes.length) selectNote(notes[0].id);
+    else {
+      activeId = null;
+      document.getElementById('noteTitle').value='';
+      document.getElementById('noteBody').value='';
+      renderList();
+    }
+    Toast.success('تم الحذف');
+  }
+}
+
+renderList();
+selectNote(activeId);
+</script>
+</body></html>

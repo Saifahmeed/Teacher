@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة المعلم — التعليم المتميز بين يديك</title>
+  <meta name="description"
+    content="منصة المعلم هي منصتك التعليمية الشاملة لإدارة الكورسات والطلاب والاختبارات بأسلوب ذكي واحترافي">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* Landing nav */
+    .landing-nav {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: var(--z-header);
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .landing-nav.scrolled {
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .landing-nav-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      text-decoration: none;
+    }
+
+    .landing-nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+
+    .landing-nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .landing-nav-links a:hover {
+      color: white;
+    }
+
+    .landing-nav.scrolled .landing-nav-links a {
+      color: var(--color-text-secondary);
+    }
+
+    .landing-nav.scrolled .landing-nav-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .landing-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .testimonials-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-lg);
+    }
+
+    @media (max-width: 900px) {
+      .testimonials-track {
+        grid-template-columns: 1fr;
+      }
+
+      .landing-nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="landing-page">
+
+  <!-- NAV -->
+  <nav class="landing-nav" id="landingNav">
+    <a href="index.html" class="landing-nav-logo">
+      <div class="sidebar-logo-icon">م</div>
+      <span style="color:white;font-size:var(--font-size-lg);font-weight:800;">منصة المعلم</span>
+    </a>
+    <div class="landing-nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#how">كيف تعمل</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#testimonials">آراء المستخدمين</a>
+    </div>
+    <div class="landing-nav-actions">
+      <a href="login.html" class="btn btn-ghost" style="color:rgba(255,255,255,0.9)">تسجيل الدخول</a>
+      <a href="register.html" class="btn"
+        style="background:white;color:var(--color-primary);font-weight:700;border-radius:var(--radius-full);">ابدأ
+        مجاناً</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-tag animate-fade-in">
+          <span>✨</span>
+          <span>منصة تعليمية متكاملة بالكامل بالعربية</span>
+        </div>
+        <h1 class="hero-title animate-fade-slide-up delay-100">
+          التعليم المتميز<br>
+          <span class="hero-title-accent">بين يديك الآن</span>
+        </h1>
+        <p class="hero-desc animate-fade-slide-up delay-200">
+          منصة شاملة تجمع المعلمين والطلاب في بيئة تعليمية ذكية — إدارة الكورسات والاختبارات والمدفوعات والتحليلات
+          بأسلوب عصري واحترافي
+        </p>
+        <div class="hero-actions animate-fade-slide-up delay-300">
+          <a href="teacher/dashboard.html" class="btn-hero-primary btn">
+            🎓 ابدأ كمعلم
+          </a>
+          <a href="login.html" class="btn-hero-secondary btn">
+            📚 سجّل كطالب
+          </a>
+        </div>
+        <div class="animate-fade-slide-up delay-400"
+          style="display:flex;gap:var(--spacing-xl);margin-top:var(--spacing-xl);">
+          <div>
+            <div style="font-size:var(--font-size-2xl);font-weight:900;color:white;" data-counter="1240"
+              data-suffix="+">0</div>
+            <div style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.7);">معلم نشط</div>
+          </div>
+          <div>
+            <div style="font-size:var(--font-size-2xl);font-weight:900;color:white;" data-counter="18500"
+              data-suffix="+">0</div>
+            <div style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.7);">طالب مسجّل</div>
+          </div>
+          <div>
+            <div style="font-size:var(--font-size-2xl);font-weight:900;color:white;" data-counter="4800"
+              data-suffix="+">0</div>
+            <div style="font-size:var(--font-size-xs);color:rgba(255,255,255,0.7);">كورس منشور</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-mockup">
+          <!-- Premium Marketing Card -->
+          <div
+            style="background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02)); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 40px 30px; box-shadow: 0 30px 60px -15px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.2); text-align: center; position: relative; overflow: hidden;">
+
+            <!-- Decorative blur orb -->
+            <div
+              style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: var(--color-primary); filter: blur(50px); opacity: 0.5; border-radius: 50%; z-index: 0;">
+            </div>
+
+            <div style="position: relative; z-index: 1;">
+              <div
+                style="width: 72px; height: 72px; background: linear-gradient(135deg, #1E3A8A, #0EA5E9); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 24px; box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.5); transform: rotate(-5deg);">
+                🚀
+              </div>
+              <h3 style="font-size: 26px; font-weight: 900; color: white; margin-bottom: 12px; letter-spacing: -0.5px;">
+                الجيل القادم من التعليم
+              </h3>
+              <p style="font-size: 15px; color: rgba(255, 255, 255, 0.7); line-height: 1.7; margin-bottom: 24px;">
+                نوفر لك بيئة تفاعلية ذكية تجمع بين سهولة الإدارة، قوة التحليلات، ومتعة التعلم في منصة واحدة متكاملة.
+              </p>
+
+              <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <div
+                  style="background: rgba(16, 185, 129, 0.15); color: #10B981; padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; gap: 6px;">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  أمان تام
+                </div>
+                <div
+                  style="background: rgba(14, 165, 233, 0.15); color: #0EA5E9; padding: 8px 16px; border-radius: 100px; font-size: 13px; font-weight: 700; border: 1px solid rgba(14, 165, 233, 0.2); display: flex; align-items: center; gap: 6px;">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                    <path
+                      d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                    <line x1="12" y1="22.08" x2="12" y2="12" />
+                  </svg>
+                  تكنولوجيا متطورة
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="stats-bar-inner">
+      <div class="reveal">
+        <div class="stat-item-value" data-counter="1240" data-suffix="+">0</div>
+        <div class="stat-item-label">معلم نشط</div>
+      </div>
+      <div class="reveal delay-100">
+        <div class="stat-item-value" data-counter="18500" data-suffix="+">0</div>
+        <div class="stat-item-label">طالب مسجّل</div>
+      </div>
+      <div class="reveal delay-200">
+        <div class="stat-item-value" data-counter="4800" data-suffix="+">0</div>
+        <div class="stat-item-label">كورس منشور</div>
+      </div>
+      <div class="reveal delay-300">
+        <div class="stat-item-value" data-counter="92000" data-suffix="+">0</div>
+        <div class="stat-item-label">ساعة تدريس</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features" style="background:var(--color-bg-secondary);">
+    <div style="max-width:var(--max-width);margin:0 auto;">
+      <div class="section-header reveal">
+        <div class="section-tag">المميزات</div>
+        <h2 class="section-title">كل ما تحتاجه في مكان واحد</h2>
+        <p class="section-desc">منصة متكاملة تغطي كل جوانب رحلتك التعليمية من الإدارة إلى التحليل</p>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3 class="feature-title">إدارة الكورسات</h3>
+          <p class="feature-desc">أنشئ وادر كورساتك بسهولة تامة — جلسات، ملفات، روابط يوتيوب، وإعدادات متقدمة</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📝</div>
+          <h3 class="feature-title">الاختبارات التفاعلية</h3>
+          <p class="feature-desc">٧ أنواع من الأسئلة، مؤقت زمني، ترتيب عشوائي، وعرض تلقائي للشرح بعد التسليم</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3 class="feature-title">متابعة الطلاب</h3>
+          <p class="feature-desc">تتبع حضور كل طالب ودرجاته ونشاطه مع ملفات شاملة ومؤشرات أداء دقيقة</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3 class="feature-title">الدفع الإلكتروني</h3>
+          <p class="feature-desc">إدارة المدفوعات وتتبع المتأخرات وإرسال تذكيرات تلقائية لضمان استمرارية دخلك</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 class="feature-title">تحليل الذكاء الاصطناعي</h3>
+          <p class="feature-desc">ملخصات تلقائية للجلسات، نسخ نصي محدد بالتوقيت، وإمكانية السؤال عن محتوى الجلسة</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📓</div>
+          <h3 class="feature-title">الملاحظات الشخصية</h3>
+          <p class="feature-desc">يدوّن الطلاب ملاحظات مرتبطة بلحظات محددة في الفيديو لمراجعة سهلة ومنظمة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div style="max-width:var(--max-width);margin:0 auto;">
+      <div class="section-header reveal">
+        <div class="section-tag">كيف تعمل</div>
+        <h2 class="section-title">ابدأ خلال دقائق</h2>
+      </div>
+
+      <div style="margin-bottom:var(--spacing-2xl);">
+        <h3
+          style="text-align:center;font-size:var(--font-size-lg);color:var(--color-primary);margin-bottom:var(--spacing-lg);">
+          للمعلمين</h3>
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <div class="step-number">١</div>
+            <h4
+              style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:6px;">
+              أنشئ حسابك</h4>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);">سجّل كمعلم وأضف بيانات ملفك الشخصي
+              وتخصصك</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">٢</div>
+            <h4
+              style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:6px;">
+              أنشئ كورساتك</h4>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);">أضف الجلسات والاختبارات وحدد الأسعار
+              وأعدادالطلاب</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">٣</div>
+            <h4
+              style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:6px;">
+              ادر وتابع</h4>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);">راقب تقدم طلابك وإيراداتك وجدولك
+              الزمني من لوحة تحكم واحدة</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3
+          style="text-align:center;font-size:var(--font-size-lg);color:var(--color-success);margin-bottom:var(--spacing-lg);">
+          للطلاب</h3>
+        <div class="steps-grid reveal">
+          <div class="step-card">
+            <div class="step-number" style="background:var(--gradient-success);">١</div>
+            <h4
+              style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:6px;">
+              سجّل حسابك</h4>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);">أكمل التسجيل بخطوات بسيطة مع بيانات
+              ولي الأمر</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number" style="background:var(--gradient-success);">٢</div>
+            <h4
+              style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:6px;">
+              ادفع وابدأ</h4>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);">ادفع رسوم الكورس بأمان تام وابدأ
+              التعلم فوراً</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number" style="background:var(--gradient-success);">٣</div>
+            <h4
+              style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:6px;">
+              تعلم وتفوّق</h4>
+            <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);">شاهد الجلسات، دوّن ملاحظاتك، وأدِّ
+              اختباراتك بثقة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials" style="background:var(--color-bg-secondary);">
+    <div style="max-width:var(--max-width);margin:0 auto;">
+      <div class="section-header reveal">
+        <div class="section-tag">آراء المستخدمين</div>
+        <h2 class="section-title">ماذا يقولون عن المنصة؟</h2>
+      </div>
+      <div class="testimonials-track reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">منصة المعلم غيّرت طريقة إدارتي لكورساتي تماماً! الآن أستطيع متابعة حضور كل طالب
+            وإيراداتي من مكان واحد بدون تعقيد.</p>
+          <div class="testimonial-author">
+            <div class="avatar-placeholder md">أم</div>
+            <div>
+              <div style="font-weight:700;font-size:var(--font-size-sm);color:var(--color-text-heading);">أ. أحمد محمود
+              </div>
+              <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">مدرس رياضيات — القاهرة</div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">ميزة الملاحظات المرتبطة بالفيديو رائعة جداً! أستطيع أن أرجع لأي لحظة بالضبط وأراجع
+            ما كتبته. فرّقت معايا في المذاكرة.</p>
+          <div class="testimonial-author">
+            <div class="avatar-placeholder md" style="background:linear-gradient(135deg,#10B981,#059669);">يم</div>
+            <div>
+              <div style="font-weight:700;font-size:var(--font-size-sm);color:var(--color-text-heading);">يوسف محمود
+              </div>
+              <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">طالب ثانوي — الإسكندرية</div>
+              <div class="testimonial-stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">منذ انضممت للمنصة تضاعف عدد طلابي وانتظمت إيراداتي. واجهة المنصة سهلة ومريحة
+            وتحليلات الذكاء الاصطناعي تختصر علي وقتاً كثيراً.</p>
+          <div class="testimonial-author">
+            <div class="avatar-placeholder md" style="background:linear-gradient(135deg,#7C3AED,#6D28D9);">سح</div>
+            <div>
+              <div style="font-weight:700;font-size:var(--font-size-sm);color:var(--color-text-heading);">أ. سارة حسين
+              </div>
+              <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">مدرسة لغة إنجليزية — الرياض
+              </div>
+              <div class="testimonial-stars">★★★★☆</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div style="max-width:var(--max-width);margin:0 auto;">
+      <div class="section-header reveal">
+        <div class="section-tag">الأسعار</div>
+        <h2 class="section-title">خطط تناسب جميع المعلمين</h2>
+        <p class="section-desc">ابدأ مجاناً وقم بالترقية متى تحتاج — بدون عقود ملزمة</p>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="pricing-card">
+          <div class="section-tag">مجاني</div>
+          <div class="pricing-amount">٠<span> / شهر</span></div>
+          <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);margin-bottom:var(--spacing-lg);">للبدء
+            والاستكشاف</p>
+          <div
+            style="display:flex;flex-direction:column;gap:var(--spacing-sm);margin-bottom:var(--spacing-lg);text-align:right;">
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ حتى ٣ كورسات</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ حتى ٢٠ طالب</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ الاختبارات الأساسية</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-muted);">❌ الذكاء الاصطناعي</div>
+          </div>
+          <a href="register.html" class="btn btn-outline" style="width:100%;">ابدأ مجاناً</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="section-tag">احترافي</div>
+          <div class="pricing-amount">٢٩٩<sup>ج.م</sup><span> / شهر</span></div>
+          <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);margin-bottom:var(--spacing-lg);">
+            للمعلمين الجادين</p>
+          <div
+            style="display:flex;flex-direction:column;gap:var(--spacing-sm);margin-bottom:var(--spacing-lg);text-align:right;">
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ كورسات غير محدودة</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ طلاب غير محدودين</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ الذكاء الاصطناعي</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ تحليلات متقدمة</div>
+          </div>
+          <a href="register.html" class="btn btn-primary" style="width:100%;">ابدأ تجربة ١٤ يوم</a>
+        </div>
+        <div class="pricing-card">
+          <div class="section-tag">مؤسسي</div>
+          <div class="pricing-amount">٧٩٩<sup>ج.م</sup><span> / شهر</span></div>
+          <p style="font-size:var(--font-size-sm);color:var(--color-text-muted);margin-bottom:var(--spacing-lg);">
+            للمراكز التعليمية</p>
+          <div
+            style="display:flex;flex-direction:column;gap:var(--spacing-sm);margin-bottom:var(--spacing-lg);text-align:right;">
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ كل مميزات الاحترافي</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ ٥ حسابات معلمين</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ دعم أولوي ٢٤/٧</div>
+            <div style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">✅ تقارير مخصصة</div>
+          </div>
+          <a href="login.html" class="btn btn-outline" style="width:100%;">تواصل معنا</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="hero-blob"
+      style="width:400px;height:400px;background:var(--color-accent);top:-100px;right:-50px;opacity:0.1;animation:blobMove 10s ease-in-out infinite;position:absolute;">
+    </div>
+    <div class="hero-blob"
+      style="width:300px;height:300px;background:#7C3AED;bottom:-50px;left:10%;opacity:0.1;animation:blobMove 12s ease-in-out infinite reverse;position:absolute;">
+    </div>
+    <div class="reveal" style="position:relative;z-index:1;max-width:700px;margin:0 auto;">
+      <h2 class="cta-banner-title">جاهز لتحويل تجربتك التعليمية؟</h2>
+      <p class="cta-banner-desc">انضم لأكثر من ١٢٠٠ معلم يستخدمون منصة المعلم يومياً لتقديم تعليم متميز</p>
+      <div style="display:flex;gap:var(--spacing-md);justify-content:center;flex-wrap:wrap;">
+        <a href="teacher/dashboard.html" class="btn-hero-primary btn">🎓 ابدأ كمعلم الآن</a>
+        <a href="register.html" class="btn-hero-secondary btn">📚 انضم كطالب</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-title">منصة المعلم</div>
+          <p
+            style="font-size:var(--font-size-sm);color:rgba(255,255,255,0.5);line-height:1.8;max-width:280px;margin-bottom:var(--spacing-md);">
+            منصة تعليمية شاملة باللغة العربية تربط المعلمين بطلابهم بطريقة احترافية وذكية</p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-btn" aria-label="تويتر">𝕏</a>
+            <a href="#" class="footer-social-btn" aria-label="فيسبوك">f</a>
+            <a href="#" class="footer-social-btn" aria-label="انستغرام">📷</a>
+            <a href="#" class="footer-social-btn" aria-label="يوتيوب">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-section-title">المنصة</div>
+          <a href="#features" class="footer-link">المميزات</a>
+          <a href="#how" class="footer-link">كيف تعمل</a>
+          <a href="#pricing" class="footer-link">الأسعار</a>
+          <a href="#testimonials" class="footer-link">آراء المستخدمين</a>
+        </div>
+        <div>
+          <div class="footer-section-title">للمعلمين</div>
+          <a href="teacher/dashboard.html" class="footer-link">لوحة التحكم</a>
+          <a href="teacher/courses.html" class="footer-link">إدارة الكورسات</a>
+          <a href="teacher/exams.html" class="footer-link">منشئ الاختبارات</a>
+          <a href="teacher/finance.html" class="footer-link">تقارير المالية</a>
+        </div>
+        <div>
+          <div class="footer-section-title">الدعم</div>
+          <a href="student/support.html" class="footer-link">مركز المساعدة</a>
+          <a href="#" class="footer-link">تواصل معنا</a>
+          <a href="#" class="footer-link">سياسة الخصوصية</a>
+          <a href="#" class="footer-link">الشروط والأحكام</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© ٢٠٢٥ منصة المعلم — جميع الحقوق محفوظة</div>
+        <div>صُنع بـ ❤️ للتعليم العربي</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data/mock-data.js"></script>
+  <script src="js/components/skeleton.js"></script>
+  <script>
+    // Navbar scroll effect
+    const nav = document.getElementById('landingNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Initialize dark mode
+    if (localStorage.getItem('darkMode') === 'true') {
+      document.documentElement.classList.add('dark');
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+
+</html>

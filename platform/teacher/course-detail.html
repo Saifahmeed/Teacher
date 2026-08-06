@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل الكورس — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body><div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title" id="courseTitleHeader">تفاصيل الكورس</div></div>
+      </div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <a href="courses.html" class="btn btn-ghost btn-sm">رجوع للكورسات</a>
+      </div>
+    </header>
+
+    <main class="page-content" id="courseContent">
+      <!-- Loaded dynamically -->
+    </main>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get('id') || 'C1';
+const course = DB.getCourse(courseId);
+
+if (!course) {
+  document.getElementById('courseContent').innerHTML = `<div class="empty-state"><h3>الكورس غير موجود</h3><a href="courses.html" class="btn btn-primary">عودة للكورسات</a></div>`;
+} else {
+  document.getElementById('courseTitleHeader').textContent = course.title;
+  const sessions = DB.getCourseSessions(courseId);
+  const students = course.students.map(sid => DB.getStudent(sid)).filter(Boolean);
+
+  let html = `
+    <!-- Course Header -->
+    <div style="background:linear-gradient(135deg, ${course.color}15, ${course.color}05); padding:var(--spacing-2xl) var(--spacing-lg); border-radius:var(--radius-xl); border:1px solid ${course.color}33; margin-bottom:var(--spacing-lg); display:flex; gap:var(--spacing-xl); align-items:center;">
+      <div style="width:120px; height:120px; border-radius:var(--radius-lg); background:linear-gradient(135deg, ${course.color}, ${course.color}99); display:flex; align-items:center; justify-content:center; font-size:48px; flex-shrink:0;">
+        ${course.thumb}
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex; align-items:center; gap:var(--spacing-sm); margin-bottom:var(--spacing-xs);">
+          <span class="badge badge-${DB.statusColor[course.status]}">${DB.statusLabel[course.status]}</span>
+          <span class="badge badge-gray">${course.category}</span>
+        </div>
+        <h1 style="font-size:32px; font-weight:900; color:var(--color-text-heading); margin-bottom:var(--spacing-sm);">${course.title}</h1>
+        <p style="font-size:var(--font-size-md); color:var(--color-text-secondary); max-width:800px;">${course.desc}</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:var(--spacing-sm); align-items:flex-end;">
+        <button class="btn btn-primary" onclick="Toast.info('تعديل الكورس')"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>تعديل الكورس</button>
+        <button class="btn btn-secondary" onclick="Toast.info('نسخ الرابط')"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>مشاركة الكورس</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-4 mb-lg">
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">الطلاب</span><div class="stat-card-icon blue">👥</div></div><div class="stat-card-value">${students.length}</div></div>
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">الجلسات المكتملة</span><div class="stat-card-icon green">✅</div></div><div class="stat-card-value">${course.completedSessions}/${course.sessions}</div></div>
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">السعر</span><div class="stat-card-icon amber">💰</div></div><div class="stat-card-value">${DB.formatCurrency(course.price)}</div></div>
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">البداية</span><div class="stat-card-icon teal">📅</div></div><div class="stat-card-value" style="font-size:var(--font-size-lg);">${DB.formatDateShort(course.startDate)}</div></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:2fr 1fr; gap:var(--spacing-lg);">
+      <!-- Sessions -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">الجلسات والمحتوى</h2>
+          <button class="btn btn-outline btn-sm" onclick="Toast.info('إضافة جلسة')">إضافة جلسة</button>
+        </div>
+        <div>
+          ${sessions.length === 0 ? '<div class="empty-state">لا توجد جلسات</div>' : sessions.map(s => `
+            <div style="padding:var(--spacing-md); border-bottom:1px solid var(--color-border); display:flex; gap:var(--spacing-md); align-items:center;">
+              <div style="width:40px; height:40px; border-radius:50%; background:var(--color-bg-tertiary); display:flex; align-items:center; justify-content:center;">${s.status==='completed'?'✅':s.status==='upcoming'?'⏳':'▶️'}</div>
+              <div style="flex:1;">
+                <div style="font-weight:700; color:var(--color-text-heading);">${s.title}</div>
+                <div style="font-size:var(--font-size-xs); color:var(--color-text-muted);">${DB.formatDateShort(s.date)} • ${s.duration} دقيقة</div>
+              </div>
+              <button class="btn btn-ghost btn-sm">تعديل</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Students -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">الطلاب المسجلين</h2>
+          <a href="students.html" class="btn btn-ghost btn-sm">الكل</a>
+        </div>
+        <div>
+          ${students.slice(0,5).map(st => `
+            <div style="padding:var(--spacing-sm); border-bottom:1px solid var(--color-border); display:flex; gap:var(--spacing-md); align-items:center; cursor:pointer;" onclick="window.location.href='student-profile.html?id=${st.id}'">
+              <div class="avatar-placeholder sm">${st.initials}</div>
+              <div style="flex:1;">
+                <div style="font-size:var(--font-size-sm); font-weight:700; color:var(--color-text-heading);">${st.name}</div>
+                <div style="font-size:10px; color:var(--color-text-muted);">${st.avgGrade}٪ متوسط الدرجات</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('courseContent').innerHTML = html;
+}
+</script>
+</body></html>

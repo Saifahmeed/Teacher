@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم المعلم — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon">م</div>
+      <span class="sidebar-logo-text">منصة المعلم</span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link active" data-tooltip="الرئيسية">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="sidebar-link-label">الرئيسية</span>
+      </a>
+      <a href="courses.html" class="sidebar-link" data-tooltip="الكورسات">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="sidebar-link-label">الكورسات</span>
+        <span class="sidebar-link-badge">٥</span>
+      </a>
+      <a href="students.html" class="sidebar-link" data-tooltip="الطلاب">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="sidebar-link-label">الطلاب</span>
+      </a>
+      <a href="exams.html" class="sidebar-link" data-tooltip="الاختبارات">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span class="sidebar-link-label">الاختبارات</span>
+      </a>
+      <a href="assessments.html" class="sidebar-link" data-tooltip="التقييمات">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="sidebar-link-label">التقييمات</span>
+      </a>
+      <a href="schedule.html" class="sidebar-link" data-tooltip="الجدول الزمني">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="sidebar-link-label">الجدول الزمني</span>
+      </a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link" data-tooltip="المالية">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span class="sidebar-link-label">المالية</span>
+        <span class="sidebar-link-badge" style="background:var(--color-warning);">٢</span>
+      </a>
+      <a href="#" class="sidebar-link" data-tooltip="الرسائل">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="sidebar-link-label">الرسائل</span>
+        <span class="sidebar-link-badge">٣</span>
+      </a>
+      <a href="settings.html" class="sidebar-link" data-tooltip="الإعدادات">
+        <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="sidebar-link-label">الإعدادات</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar-placeholder">أم</div>
+      <div class="sidebar-user-info">
+        <div class="sidebar-user-name">أ. أحمد محمود</div>
+        <div class="sidebar-user-role">معلم رياضيات وفيزياء</div>
+      </div>
+    </div>
+
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>طيّ القائمة</span>
+    </div>
+  </aside>
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content" id="mainContent">
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle" aria-label="القائمة">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="page-breadcrumb">
+          <div class="page-breadcrumb-title">لوحة التحكم</div>
+          <div class="page-breadcrumb-sub">مرحباً، أ. أحمد 👋</div>
+        </div>
+      </div>
+      <div class="global-search">
+        <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="بحث..." aria-label="بحث عام">
+      </div>
+      <div class="top-header-left">
+        <!-- Dark mode toggle -->
+        <button class="header-btn" data-dark-toggle aria-label="تبديل الوضع الداكن">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <!-- Notification bell -->
+        <div style="position:relative;">
+          <button class="header-btn" id="notificationBtn" aria-label="الإشعارات">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="header-btn-badge">٥</span>
+          </button>
+          <div class="notification-dropdown" id="notificationDropdown">
+            <div class="notification-header">
+              <span style="font-size:var(--font-size-sm);font-weight:700;">الإشعارات</span>
+              <a href="#" style="font-size:var(--font-size-xs);color:var(--color-primary);">قراءة الكل</a>
+            </div>
+            <div class="notification-list">
+              <div class="notification-item unread">
+                <div class="notification-item-icon" style="background:rgba(16,185,129,0.1);">👤</div>
+                <div class="notification-item-body">
+                  <div class="notification-item-text">يوسف محمود انضم لكورس الرياضيات</div>
+                  <div class="notification-item-time">منذ ٣٠ دقيقة</div>
+                </div>
+                <div class="notification-unread-dot"></div>
+              </div>
+              <div class="notification-item unread">
+                <div class="notification-item-icon" style="background:rgba(14,165,233,0.1);">💳</div>
+                <div class="notification-item-body">
+                  <div class="notification-item-text">دفعة واردة — فاطمة أحمد ٨٥٠ ج.م</div>
+                  <div class="notification-item-time">منذ ساعتين</div>
+                </div>
+                <div class="notification-unread-dot"></div>
+              </div>
+              <div class="notification-item">
+                <div class="notification-item-icon" style="background:rgba(245,158,11,0.1);">⚠️</div>
+                <div class="notification-item-body">
+                  <div class="notification-item-text">تذكير: جلسة رياضيات غداً الساعة ٥ م</div>
+                  <div class="notification-item-time">أمس</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="../login.html" class="btn btn-ghost btn-sm" style="font-size:var(--font-size-xs);">تسجيل خروج</a>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content" id="dashboardContent">
+      <!-- Content rendered by JS -->
+    </main>
+
+  </div><!-- end main-content -->
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <div class="bottom-nav-items">
+      <a href="dashboard.html" class="bottom-nav-item active">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>الرئيسية</span>
+      </a>
+      <a href="courses.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>الكورسات</span>
+      </a>
+      <a href="students.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>الطلاب</span>
+      </a>
+      <a href="finance.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <span>المالية</span>
+      </a>
+      <a href="settings.html" class="bottom-nav-item">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>الإعدادات</span>
+      </a>
+    </div>
+  </nav>
+
+</div><!-- end app-shell -->
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/skeleton.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script src="../js/components/chart-helpers.js"></script>
+<script>
+// ── Initialize dark mode ──
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+// ── Dashboard Render ──
+const container = document.getElementById('dashboardContent');
+const teacher = DB.getTeacher(DB.currentTeacher);
+const students = DB.students;
+const courses = DB.courses.filter(c => teacher.courses.includes(c.id));
+
+// Show skeleton first
+container.innerHTML = `
+  <div class="dashboard-stats">${Skeleton.statCards(4)}</div>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:var(--spacing-lg);margin-bottom:var(--spacing-lg);">
+    <div class="card">${Skeleton.chart(220)}</div>
+    <div class="card">${Skeleton.timeline(4)}</div>
+  </div>
+  <div class="grid-3">${Skeleton.cards(3)}</div>
+`;
+
+setTimeout(renderDashboard, 1500);
+
+function renderDashboard() {
+  const totalStudents = students.filter(s => courses.some(c => c.students.includes(s.id))).length;
+  const activeCoursesCount = courses.filter(c => c.status === 'active').length;
+  const monthIncome = DB.getThisMonthIncome();
+  const allPayments = DB.payments;
+  const paidPayments = allPayments.filter(p => p.status === 'paid' && teacher.courses.includes(p.courseId));
+  const avgAttendance = Math.round(students.reduce((s,st) => s + st.totalAttendance, 0) / students.length);
+  const upcomingSessions = DB.getUpcomingSessions(DB.currentTeacher, 5);
+  const topStudents = DB.getTopStudents(5);
+
+  container.innerHTML = `
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="page-header-info">
+        <h1>لوحة التحكم</h1>
+        <p>نظرة عامة على نشاطك التعليمي</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn btn-secondary btn-sm" onclick="Toast.info('جاري تحميل التقرير...')">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تصدير التقرير
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="window.location.href='courses.html'">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          كورس جديد
+        </button>
+      </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="dashboard-stats mb-lg">
+      <div class="stat-card" style="animation-delay:0s">
+        <div class="stat-card-header">
+          <span class="stat-card-label">إجمالي الطلاب</span>
+          <div class="stat-card-icon blue">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+        </div>
+        <div class="stat-card-value" data-counter="${totalStudents}">0</div>
+        <div class="stat-card-change up">
+          <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><polyline points="18 15 12 9 6 15"/></svg>
+          +٢ هذا الشهر
+        </div>
+        <canvas class="stat-sparkline" id="sparkStudents"></canvas>
+      </div>
+
+      <div class="stat-card" style="animation-delay:0.1s">
+        <div class="stat-card-header">
+          <span class="stat-card-label">الكورسات النشطة</span>
+          <div class="stat-card-icon teal">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+        </div>
+        <div class="stat-card-value" data-counter="${activeCoursesCount}">0</div>
+        <div class="stat-card-change neutral">
+          <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          مستقر
+        </div>
+        <canvas class="stat-sparkline" id="sparkCourses"></canvas>
+      </div>
+
+      <div class="stat-card" style="animation-delay:0.2s">
+        <div class="stat-card-header">
+          <span class="stat-card-label">الدخل هذا الشهر</span>
+          <div class="stat-card-icon green">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+        </div>
+        <div class="stat-card-value" style="font-size:var(--font-size-2xl);" id="incomeVal">...</div>
+        <div class="stat-card-change up">
+          <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><polyline points="18 15 12 9 6 15"/></svg>
+          +١٨٪ عن الشهر الماضي
+        </div>
+        <canvas class="stat-sparkline" id="sparkIncome"></canvas>
+      </div>
+
+      <div class="stat-card" style="animation-delay:0.3s">
+        <div class="stat-card-header">
+          <span class="stat-card-label">متوسط الحضور</span>
+          <div class="stat-card-icon amber">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+        <div class="stat-card-value" data-counter="${avgAttendance}" data-suffix="٪">0</div>
+        <div class="stat-card-change ${avgAttendance >= 80 ? 'up' : 'down'}">
+          ${avgAttendance >= 80
+            ? '<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><polyline points="18 15 12 9 6 15"/></svg> ممتاز'
+            : '<svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"/></svg> يحتاج متابعة'}
+        </div>
+        <canvas class="stat-sparkline" id="sparkAttend"></canvas>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">إجراءات سريعة</h2>
+      </div>
+      <div class="quick-actions">
+        <a href="courses.html" class="quick-action-btn">
+          <div class="quick-action-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
+          <span class="quick-action-label">إضافة كورس</span>
+        </a>
+        <a href="students.html" class="quick-action-btn">
+          <div class="quick-action-icon" style="background:rgba(16,185,129,0.10);color:var(--color-success);"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg></div>
+          <span class="quick-action-label">إضافة طالب</span>
+        </a>
+        <a href="exams.html" class="quick-action-btn">
+          <div class="quick-action-icon" style="background:rgba(245,158,11,0.10);color:var(--color-warning);"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+          <span class="quick-action-label">إنشاء اختبار</span>
+        </a>
+        <a href="schedule.html" class="quick-action-btn">
+          <div class="quick-action-icon" style="background:rgba(99,102,241,0.10);color:var(--color-info);"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <span class="quick-action-label">إنشاء جلسة</span>
+        </a>
+        <a href="finance.html" class="quick-action-btn">
+          <div class="quick-action-icon" style="background:rgba(244,63,94,0.10);color:var(--color-danger);"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+          <span class="quick-action-label">سجل دفعة</span>
+        </a>
+        <a href="assessments.html" class="quick-action-btn">
+          <div class="quick-action-icon" style="background:rgba(14,165,233,0.10);color:var(--color-accent);"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="quick-action-label">تقييم جديد</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="dashboard-grid mb-lg">
+      <!-- Income Chart -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">الدخل الشهري</h2>
+            <div class="card-subtitle">آخر ١٢ شهراً بالجنيه المصري</div>
+          </div>
+          <span class="badge badge-green">+١٨٪</span>
+        </div>
+        <div class="chart-wrapper" style="height:220px;">
+          <canvas id="incomeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">آخر النشاطات</h2>
+          <a href="#" style="font-size:var(--font-size-xs);color:var(--color-primary);font-weight:600;">عرض الكل</a>
+        </div>
+        <div class="timeline" id="activityFeed"></div>
+      </div>
+    </div>
+
+    <!-- UPCOMING SESSIONS -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <h2 class="card-title">الجلسات القادمة</h2>
+        <a href="schedule.html" class="btn btn-ghost btn-sm">عرض الجدول</a>
+      </div>
+      <div id="upcomingSessionsList"></div>
+    </div>
+
+    <!-- COURSE OVERVIEW + TOP STUDENTS -->
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:var(--spacing-lg);margin-bottom:var(--spacing-lg);">
+      <!-- Course Grid -->
+      <div>
+        <div class="card-header" style="margin-bottom:var(--spacing-md);">
+          <h2 style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);">نظرة عامة على الكورسات</h2>
+          <a href="courses.html" class="btn btn-ghost btn-sm">عرض الكل</a>
+        </div>
+        <div id="courseOverviewGrid" class="grid-auto-sm"></div>
+      </div>
+
+      <!-- Top Students -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">أفضل الطلاب 🏆</h2>
+        </div>
+        <div id="topStudentsList"></div>
+      </div>
+    </div>
+
+    <!-- ATTENDANCE HEATMAP -->
+    <div class="card mb-lg">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">نشاط الجلسات</h2>
+          <div class="card-subtitle">آخر ٩٠ يوماً</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--spacing-sm);">
+          <span style="font-size:var(--font-size-xs);color:var(--color-text-muted);">أقل</span>
+          <div style="display:flex;gap:3px;">
+            <div style="width:14px;height:14px;border-radius:3px;background:var(--color-bg-tertiary);"></div>
+            <div style="width:14px;height:14px;border-radius:3px;background:rgba(14,165,233,0.25);"></div>
+            <div style="width:14px;height:14px;border-radius:3px;background:rgba(14,165,233,0.5);"></div>
+            <div style="width:14px;height:14px;border-radius:3px;background:rgba(14,165,233,0.75);"></div>
+            <div style="width:14px;height:14px;border-radius:3px;background:rgba(14,165,233,1);"></div>
+          </div>
+          <span style="font-size:var(--font-size-xs);color:var(--color-text-muted);">أكثر</span>
+        </div>
+      </div>
+      <div class="heatmap" id="attendanceHeatmap" style="gap:4px;overflow-x:auto;padding-bottom:4px;"></div>
+    </div>
+  `;
+
+  // Income value
+  document.getElementById('incomeVal').textContent = DB.formatCurrency(monthIncome || 850);
+
+  // Animate counters
+  document.querySelectorAll('[data-counter]').forEach(el => {
+    const val = parseInt(el.getAttribute('data-counter'));
+    const suffix = el.getAttribute('data-suffix') || '';
+    animateCounter(el, val, 1500, '', suffix);
+  });
+
+  // Sparklines
+  createSparkline('sparkStudents', [8,9,10,9,11,12], '#1E3A8A');
+  createSparkline('sparkCourses', [3,4,4,4,5,5], '#0EA5E9');
+  createSparkline('sparkIncome', [5500,6150,9650,850,0,0], '#10B981');
+  createSparkline('sparkAttend', [82,85,88,87,86,avgAttendance], '#F59E0B');
+
+  // Income chart
+  createIncomeChart('incomeChart', DB.monthlyIncome);
+
+  // Activity feed
+  const feedEl = document.getElementById('activityFeed');
+  const colors = { blue:'rgba(30,58,138,0.12)', green:'rgba(16,185,129,0.12)', teal:'rgba(14,165,233,0.12)', amber:'rgba(245,158,11,0.12)', red:'rgba(244,63,94,0.12)' };
+  DB.activities.forEach(act => {
+    const item = document.createElement('div');
+    item.className = 'timeline-item';
+    item.innerHTML = `
+      <div class="timeline-icon" style="background:${colors[act.color]||colors.blue}">${act.icon}</div>
+      <div class="timeline-content">
+        <div class="timeline-text">${act.text}</div>
+        <div class="timeline-time">${act.time}</div>
+      </div>
+    `;
+    feedEl.appendChild(item);
+  });
+
+  // Upcoming sessions
+  const sessEl = document.getElementById('upcomingSessionsList');
+  if (upcomingSessions.length === 0) {
+    sessEl.innerHTML = `<div class="empty-state" style="padding:var(--spacing-lg);">
+      <div style="font-size:40px;">📅</div>
+      <div class="empty-state-title">لا توجد جلسات قادمة</div>
+      <div class="empty-state-desc">أنشئ جلسة جديدة من صفحة الكورسات</div>
+    </div>`;
+  } else {
+    upcomingSessions.forEach(sess => {
+      const course = DB.getCourse(sess.courseId);
+      const courseStudents = course ? course.students.length : 0;
+      const d = new Date(sess.date);
+      const dateStr = d.toLocaleDateString('ar-EG', { weekday:'long', month:'long', day:'numeric' });
+      sessEl.innerHTML += `
+        <div style="display:flex;align-items:center;gap:var(--spacing-md);padding:var(--spacing-md);border-bottom:1px solid var(--color-border);transition:background 0.15s ease;" onmouseover="this.style.background='var(--color-bg-secondary)'" onmouseout="this.style.background=''">
+          <div style="width:48px;height:48px;border-radius:var(--radius-md);background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;color:white;font-size:20px;flex-shrink:0;">${course?.thumb || '📹'}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;color:var(--color-text-heading);font-size:var(--font-size-sm);">${sess.title}</div>
+            <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${course?.title || ''} • ${dateStr} ${sess.time}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:var(--spacing-md);">
+            <div style="text-align:center;">
+              <div style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);">${courseStudents}</div>
+              <div style="font-size:10px;color:var(--color-text-muted);">طالب</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:var(--font-size-sm);font-weight:600;color:var(--color-text-muted);">${sess.duration} د</div>
+              <div style="font-size:10px;color:var(--color-text-muted);">المدة</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="Toast.success('تم بدء الجلسة!','${sess.title}')">ابدأ الجلسة</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  // Course overview
+  const courseGrid = document.getElementById('courseOverviewGrid');
+  courses.slice(0, 4).forEach(course => {
+    const completedPct = course.sessions > 0 ? Math.round((course.completedSessions / course.sessions) * 100) : 0;
+    courseGrid.innerHTML += `
+      <div class="course-card" onclick="window.location.href='course-detail.html?id=${course.id}'">
+        <div class="course-card-thumb" style="background:linear-gradient(135deg,${course.color},${course.color}99);">${course.thumb}</div>
+        <div class="course-card-body">
+          <div class="course-card-title">${course.title}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-xs);">
+            <span style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${course.completedSessions}/${course.sessions} جلسة</span>
+            <span class="badge badge-${DB.statusColor[course.status]}">${DB.statusLabel[course.status]}</span>
+          </div>
+          <div class="progress">
+            <div class="progress-bar" style="width:${completedPct}%;transition:width 1s ease;" data-progress="${completedPct}"></div>
+          </div>
+        </div>
+        <div class="course-card-footer">
+          <span style="font-size:var(--font-size-xs);color:var(--color-text-muted);">👥 ${course.students.length} طالب</span>
+          <span style="font-size:var(--font-size-sm);font-weight:700;color:var(--color-primary);">${DB.formatCurrency(course.price)}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  // Top students
+  const studEl = document.getElementById('topStudentsList');
+  topStudents.forEach((s, i) => {
+    const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : 'rank-other';
+    studEl.innerHTML += `
+      <div class="leaderboard-item" onclick="window.location.href='student-profile.html?id=${s.id}'" style="cursor:pointer;">
+        <div class="leaderboard-rank ${rankClass}">${i + 1}</div>
+        <div class="avatar-placeholder sm">${s.initials}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:var(--font-size-sm);font-weight:700;color:var(--color-text-heading);">${s.name}</div>
+          <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${s.avgGrade}٪ متوسط</div>
+        </div>
+        <div style="font-size:var(--font-size-sm);font-weight:700;color:var(--color-success);">${s.avgGrade}٪</div>
+      </div>
+    `;
+  });
+
+  // Heatmap
+  const heatmap = document.getElementById('attendanceHeatmap');
+  const heatData = DB.generateHeatmap();
+  const weeks = [];
+  let week = [];
+  heatData.forEach((d, i) => {
+    week.push(d);
+    if (week.length === 7 || i === heatData.length - 1) {
+      weeks.push([...week]);
+      week = [];
+    }
+  });
+  weeks.forEach((w, wi) => {
+    const col = document.createElement('div');
+    col.className = 'heatmap-col';
+    w.forEach((cell, ci) => {
+      const div = document.createElement('div');
+      div.className = `heatmap-cell${cell.level > 0 ? ' level-' + cell.level : ''}`;
+      div.title = `${cell.date}: ${['بدون نشاط','نشاط قليل','نشاط متوسط','نشاط جيد','نشاط كثيف'][cell.level]}`;
+      div.style.animationDelay = `${(wi * 7 + ci) * 0.005}s`;
+      col.appendChild(div);
+    });
+    heatmap.appendChild(col);
+  });
+
+  // Animate progress bars
+  setTimeout(() => {
+    document.querySelectorAll('.progress-bar[data-progress]').forEach(bar => {
+      const val = bar.getAttribute('data-progress');
+      bar.style.width = val + '%';
+    });
+  }, 300);
+}
+</script>
+</body>
+</html>

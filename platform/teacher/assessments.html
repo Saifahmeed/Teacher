@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التقييمات — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+      <a href="exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+      <a href="assessments.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="sidebar-link-label">التقييمات</span></a>
+      <a href="schedule.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/></svg><span class="sidebar-link-label">الجدول الزمني</span></a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/></svg><span class="sidebar-link-label">المالية</span></a>
+      <a href="settings.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span class="sidebar-link-label">الإعدادات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div><div class="sidebar-user-role">معلم</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right"><button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="page-breadcrumb"><div class="page-breadcrumb-title">التقييمات</div><div class="page-breadcrumb-sub">تقييم المشروعات والواجبات عبر الروبريك</div></div></div>
+      <div class="global-search"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/></svg><input type="text" placeholder="بحث..."></div>
+      <div class="top-header-left"><button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button><a href="../login.html" class="btn btn-ghost btn-sm">خروج</a></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-info"><h1>التقييمات (Assessments)</h1><p>إدارة الواجبات والمشروعات التطبيقية بنظام الروبريك (Rubric)</p></div>
+        <div class="page-header-actions">
+          <button class="btn btn-primary btn-sm" onclick="Toast.info('تم فتح نموذج إنشاء تقييم جديد')"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>إنشاء تقييم</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-4 mb-lg">
+        <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">إجمالي التقييمات</span><div class="stat-card-icon blue">📋</div></div><div class="stat-card-value" id="totalAssess">٠</div></div>
+        <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">تقييمات نشطة</span><div class="stat-card-icon green">✅</div></div><div class="stat-card-value" id="activeAssess">٠</div></div>
+        <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">تسليمات جديدة</span><div class="stat-card-icon amber">🔔</div></div><div class="stat-card-value" id="newSubs">٠</div></div>
+        <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">بحاجة للتقييم</span><div class="stat-card-icon red">⏳</div></div><div class="stat-card-value" id="pendingSubs">٠</div></div>
+      </div>
+
+      <!-- Assessments List -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">قائمة المشروعات والواجبات</h2></div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>عنوان التقييم</th>
+                <th>الكورس</th>
+                <th>تاريخ الاستحقاق</th>
+                <th>الحالة</th>
+                <th>التسليمات</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="assessmentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+  <nav class="bottom-nav"><div class="bottom-nav-items">
+    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكورسات</span></a>
+    <a href="students.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>الطلاب</span></a>
+    <a href="finance.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/></svg><span>المالية</span></a>
+    <a href="settings.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span></a>
+  </div></nav>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const teacher = DB.getTeacher(DB.currentTeacher);
+const assessments = DB.assessments || []; // From mock-data.js
+
+// Compute stats
+const total = assessments.length;
+const active = assessments.filter(a => a.status === 'active').length;
+let totalSubs = 0;
+let pendingSubs = 0;
+
+assessments.forEach(a => {
+  totalSubs += (a.submissions || []).length;
+  pendingSubs += (a.submissions || []).filter(s => s.status !== 'scored').length;
+});
+
+document.getElementById('totalAssess').textContent = total;
+document.getElementById('activeAssess').textContent = active;
+document.getElementById('newSubs').textContent = totalSubs;
+document.getElementById('pendingSubs').textContent = pendingSubs;
+
+// Render table
+const tbody = document.getElementById('assessmentsTable');
+if (assessments.length === 0) {
+  tbody.innerHTML = '<tr><td colspan="6" class="text-center" style="padding:var(--spacing-lg);">لا توجد تقييمات حالياً.</td></tr>';
+} else {
+  tbody.innerHTML = assessments.map(a => {
+    const course = DB.getCourse(a.courseId) || {title: 'غير معروف'};
+    const subsCount = (a.submissions || []).length;
+    const pendingCount = (a.submissions || []).filter(s => s.status !== 'scored').length;
+    
+    let statusBadge = '';
+    if (a.status === 'active') statusBadge = '<span class="badge badge-green">نشط</span>';
+    else if (a.status === 'draft') statusBadge = '<span class="badge badge-gray">مسودة</span>';
+    else if (a.status === 'closed') statusBadge = '<span class="badge badge-red">مغلق</span>';
+
+    return `
+      <tr>
+        <td>
+          <div style="font-weight:700;color:var(--color-text-heading);">${a.title}</div>
+          <div style="font-size:11px;color:var(--color-text-muted);">ID: ${a.id}</div>
+        </td>
+        <td>${course.title}</td>
+        <td>${DB.formatDate(a.dueDate)}</td>
+        <td>${statusBadge}</td>
+        <td>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-weight:700;">${subsCount}</span>
+            ${pendingCount > 0 ? `<span class="badge badge-amber">${pendingCount} بحاجة للتقييم</span>` : ''}
+          </div>
+        </td>
+        <td>
+          <button class="btn btn-outline btn-sm" onclick="Toast.info('جارٍ فتح شاشة التقييم المتقدمة...')">تفاصيل وتسعير</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+</script>
+</body></html>

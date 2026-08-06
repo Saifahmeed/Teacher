@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الجدول الزمني — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+    .cal-header-cell { text-align:center; padding:var(--spacing-sm); font-size:var(--font-size-xs); font-weight:700; color:var(--color-text-muted); }
+    .cal-cell { min-height:100px; padding:var(--spacing-xs); background:var(--color-bg-elevated); border:1px solid var(--color-border); border-radius:var(--radius-sm); transition:background 0.15s; }
+    .cal-cell:hover { background:var(--color-bg-secondary); }
+    .cal-cell.other-month { opacity:0.4; }
+    .cal-cell.today { border-color:var(--color-primary); background:rgba(var(--color-primary-rgb),0.04); }
+    .cal-day-number { font-size:var(--font-size-xs); font-weight:700; color:var(--color-text-muted); margin-bottom:4px; }
+    .cal-cell.today .cal-day-number { color:var(--color-primary); }
+    .cal-event { font-size:10px; padding:2px 6px; border-radius:3px; margin-bottom:2px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cal-event.math { background:rgba(30,58,138,0.12); color:#1E3A8A; }
+    .cal-event.physics { background:rgba(14,165,233,0.12); color:#0284C7; }
+    .cal-event.english { background:rgba(16,185,129,0.12); color:#059669; }
+    .cal-event.history { background:rgba(245,158,11,0.12); color:#D97706; }
+    .dark .cal-event.math { background:rgba(30,58,138,0.25); color:#93C5FD; }
+    .dark .cal-event.physics { background:rgba(14,165,233,0.2); color:#7DD3FC; }
+  </style>
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+      <a href="exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+      <a href="schedule.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="sidebar-link-label">الجدول الزمني</span></a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/></svg><span class="sidebar-link-label">المالية</span></a>
+      <a href="settings.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span class="sidebar-link-label">الإعدادات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div><div class="sidebar-user-role">معلم</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right"><button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="page-breadcrumb"><div class="page-breadcrumb-title">الجدول الزمني</div><div class="page-breadcrumb-sub">إدارة الجلسات والمواعيد</div></div></div>
+      <div class="top-header-left"><button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button><a href="../login.html" class="btn btn-ghost btn-sm">خروج</a></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-info"><h1>الجدول الزمني</h1><p>جلساتك وأحداثك التعليمية</p></div>
+        <div class="page-header-actions">
+          <div class="view-toggle">
+            <button class="view-toggle-btn active" id="monthBtn" onclick="setCalView('month')">شهر</button>
+            <button class="view-toggle-btn" id="weekBtn" onclick="setCalView('week')">أسبوع</button>
+            <button class="view-toggle-btn" id="listBtn2" onclick="setCalView('list')">قائمة</button>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="Modal.open('addSessionModal')"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>إضافة جلسة</button>
+        </div>
+      </div>
+
+      <!-- Calendar Navigation -->
+      <div class="card mb-lg">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-lg);">
+          <button class="btn btn-ghost btn-sm" onclick="navigateMonth(-1)">→ الشهر السابق</button>
+          <h2 id="calTitle" style="font-size:var(--font-size-lg);font-weight:800;color:var(--color-text-heading);"></h2>
+          <button class="btn btn-ghost btn-sm" onclick="navigateMonth(1)">الشهر التالي ←</button>
+        </div>
+
+        <!-- Day Headers -->
+        <div class="calendar-grid">
+          <div class="cal-header-cell">الأحد</div>
+          <div class="cal-header-cell">الاثنين</div>
+          <div class="cal-header-cell">الثلاثاء</div>
+          <div class="cal-header-cell">الأربعاء</div>
+          <div class="cal-header-cell">الخميس</div>
+          <div class="cal-header-cell">الجمعة</div>
+          <div class="cal-header-cell">السبت</div>
+        </div>
+        <div class="calendar-grid" id="calendarGrid" style="gap:2px;margin-top:2px;"></div>
+
+        <!-- Legend -->
+        <div style="display:flex;gap:var(--spacing-md);margin-top:var(--spacing-md);flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;font-size:var(--font-size-xs);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(30,58,138,0.2);"></div>رياضيات</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:var(--font-size-xs);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(14,165,233,0.2);"></div>فيزياء</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:var(--font-size-xs);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(16,185,129,0.2);"></div>إنجليزية</div>
+          <div style="display:flex;align-items:center;gap:6px;font-size:var(--font-size-xs);"><div style="width:12px;height:12px;border-radius:2px;background:rgba(245,158,11,0.2);"></div>تاريخ</div>
+        </div>
+      </div>
+
+      <!-- Upcoming Sessions List -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">الجلسات القادمة</h2><span id="upcomingCount" class="badge badge-blue">٠</span></div>
+        <div id="upcomingSessionsList2"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Add Session Modal -->
+<div class="modal-overlay" id="addSessionModal" style="display:none;">
+  <div class="modal modal-sm">
+    <div class="modal-header"><div class="modal-title">إضافة جلسة جديدة</div><button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label required">عنوان الجلسة</label><input type="text" class="form-input" id="sessTitle" placeholder="مثال: التفاضل والتكامل"></div>
+      <div class="form-group"><label class="form-label">الكورس</label><select class="form-select" id="sessCourse"></select></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label required">التاريخ</label><input type="date" class="form-input" id="sessDate"></div>
+        <div class="form-group"><label class="form-label required">الوقت</label><input type="time" class="form-input" id="sessTime" value="17:00"></div>
+      </div>
+      <div class="form-group"><label class="form-label">المدة (دقيقة)</label><input type="number" class="form-input" id="sessDuration" value="60"></div>
+      <div class="form-group"><label class="form-label">رابط الجلسة (يوتيوب/زووم)</label><input type="url" class="form-input" id="sessLink" placeholder="https://..."></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-modal-close>إلغاء</button><button class="btn btn-primary" onclick="addSession()">إضافة الجلسة</button></div>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+const teacher = DB.getTeacher(DB.currentTeacher);
+const tCourses = DB.courses.filter(c => teacher.courses.includes(c.id));
+const tSessions = DB.sessions.filter(s => tCourses.some(c=>c.id===s.courseId));
+
+// Populate course select
+const sc = document.getElementById('sessCourse');
+tCourses.forEach(c => { const o=document.createElement('option'); o.value=c.id; o.textContent=c.title; sc.appendChild(o); });
+
+const courseColorClass = { C1:'math', C2:'physics', C3:'english', C4:'history', C5:'math' };
+
+let currentDate = new Date();
+
+function navigateMonth(dir) {
+  currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + dir, 1);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  document.getElementById('calTitle').textContent = `${months[month]} ${year}`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const prevDays = new Date(year, month, 0).getDate();
+  const today = new Date();
+
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+
+  // Prev month days
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell other-month';
+    cell.innerHTML = `<div class="cal-day-number">${prevDays - i}</div>`;
+    grid.appendChild(cell);
+  }
+
+  // Current month
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isToday = today.getDate()===d && today.getMonth()===month && today.getFullYear()===year;
+    const daySessions = tSessions.filter(s => s.date === dateStr);
+
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell' + (isToday?' today':'');
+    cell.innerHTML = `<div class="cal-day-number">${d}</div>
+      ${daySessions.slice(0,3).map(s=>`<div class="cal-event ${courseColorClass[s.courseId]||'math'}" onclick="showSessionDetail('${s.id}')" title="${s.title}">${s.time} ${s.title.substring(0,10)}...</div>`).join('')}
+      ${daySessions.length>3?`<div style="font-size:9px;color:var(--color-text-muted);">+${daySessions.length-3} أخرى</div>`:''}`;
+    grid.appendChild(cell);
+  }
+
+  // Next month fill
+  const total = firstDay + daysInMonth;
+  const remaining = total % 7 ? 7 - (total % 7) : 0;
+  for (let d = 1; d <= remaining; d++) {
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell other-month';
+    cell.innerHTML = `<div class="cal-day-number">${d}</div>`;
+    grid.appendChild(cell);
+  }
+
+  // Upcoming sessions list
+  const now = new Date();
+  const upcoming = tSessions.filter(s => new Date(s.date) >= now && s.status==='upcoming').sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,8);
+  document.getElementById('upcomingCount').textContent = upcoming.length;
+  const listEl = document.getElementById('upcomingSessionsList2');
+  if (!upcoming.length) {
+    listEl.innerHTML = `<div class="empty-state" style="padding:var(--spacing-lg);"><div class="empty-state-icon">📅</div><h3 class="empty-state-title">لا توجد جلسات قادمة</h3></div>`;
+  } else {
+    listEl.innerHTML = upcoming.map(s => {
+      const c = DB.getCourse(s.courseId);
+      const d = new Date(s.date);
+      return `
+      <div style="display:flex;align-items:center;gap:var(--spacing-md);padding:var(--spacing-md);border-bottom:1px solid var(--color-border);cursor:pointer;" onmouseover="this.style.background='var(--color-bg-secondary)'" onmouseout="this.style.background=''">
+        <div style="text-align:center;min-width:50px;"><div style="font-size:var(--font-size-lg);font-weight:900;color:var(--color-primary);">${d.getDate()}</div><div style="font-size:10px;color:var(--color-text-muted);">${d.toLocaleDateString('ar-EG',{month:'short'})}</div></div>
+        <div style="width:40px;height:40px;border-radius:var(--radius-md);background:linear-gradient(135deg,${c?.color||'#1E3A8A'},${(c?.color||'#1E3A8A')}99);display:flex;align-items:center;justify-content:center;font-size:18px;">${c?.thumb||'📚'}</div>
+        <div style="flex:1;"><div style="font-weight:700;font-size:var(--font-size-sm);color:var(--color-text-heading);">${s.title}</div><div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${c?.title||''} • ${s.time} • ${s.duration} دقيقة</div></div>
+        <button class="btn btn-primary btn-sm" onclick="startSession('${s.id}')">ابدأ</button>
+      </div>`;
+    }).join('');
+  }
+}
+
+function showSessionDetail(id) {
+  const s = DB.getSession(id);
+  const c = DB.getCourse(s?.courseId);
+  Toast.info(`${s?.title} — ${s?.time}`, c?.title);
+}
+
+function startSession(id) {
+  const s = DB.getSession(id);
+  Toast.success(`تم بدء الجلسة: ${s?.title}`, 'بدء الجلسة');
+}
+
+function addSession() {
+  const title = document.getElementById('sessTitle').value.trim();
+  if (!title) { Toast.error('يرجى إدخال عنوان الجلسة'); return; }
+  setTimeout(() => {
+    Modal.closeEl(document.getElementById('addSessionModal'));
+    Toast.success(`تم إضافة الجلسة: "${title}"`, 'تمّ بنجاح');
+  }, 800);
+}
+
+function setCalView(view) {
+  ['monthBtn','weekBtn','listBtn2'].forEach(id => document.getElementById(id)?.classList.remove('active'));
+  document.getElementById({month:'monthBtn',week:'weekBtn',list:'listBtn2'}[view])?.classList.add('active');
+  if (view !== 'month') Toast.info('هذا العرض قيد التطوير — يُرجى استخدام عرض الشهر');
+}
+
+renderCalendar();
+</script>
+</body></html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منشئ الاختبارات — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <style>
+    .question-types-panel { display:flex; flex-direction:column; gap:var(--spacing-xs); padding:var(--spacing-md); }
+    .question-type-tile { display:flex; align-items:center; gap:10px; padding:10px var(--spacing-md); border:1.5px solid var(--color-border); border-radius:var(--radius-md); cursor:pointer; font-size:var(--font-size-sm); color:var(--color-text-secondary); transition:all 0.15s ease; }
+    .question-type-tile:hover { border-color:var(--color-primary); color:var(--color-primary); background:rgba(var(--color-primary-rgb),0.04); }
+    .question-type-tile .tile-icon { width:32px; height:32px; border-radius:var(--radius-sm); background:rgba(var(--color-primary-rgb),0.08); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .option-row { display:flex; align-items:center; gap:var(--spacing-sm); margin-bottom:var(--spacing-sm); }
+    .option-row input[type=text] { flex:1; }
+    .correct-radio { accent-color:var(--color-primary); }
+  </style>
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar" id="sidebar" style="width:200px;">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title">منشئ الاختبارات</div><div class="page-breadcrumb-sub">اختبار جديد</div></div>
+      </div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <button class="btn btn-secondary btn-sm" onclick="saveDraft()">حفظ مسودة</button>
+        <button class="btn btn-primary btn-sm" onclick="publishExam()">نشر الاختبار</button>
+      </div>
+    </header>
+
+    <div class="exam-builder">
+      <!-- LEFT: Question List -->
+      <div class="exam-builder-sidebar">
+        <div style="padding:var(--spacing-md);border-bottom:1px solid var(--color-border);">
+          <div style="font-size:var(--font-size-sm);font-weight:700;color:var(--color-text-heading);margin-bottom:var(--spacing-sm);">الأسئلة</div>
+          <div id="questionList"></div>
+          <button class="btn btn-outline btn-sm" style="width:100%;margin-top:var(--spacing-sm);" onclick="addQuestion('mcq')">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            سؤال جديد
+          </button>
+        </div>
+        <!-- Question Types Panel -->
+        <div>
+          <div style="padding:var(--spacing-sm) var(--spacing-md);font-size:var(--font-size-xs);font-weight:700;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.1em;">أنواع الأسئلة</div>
+          <div class="question-types-panel">
+            <div class="question-type-tile" onclick="addQuestion('mcq')"><div class="tile-icon">⭕</div><span>اختيار من متعدد</span></div>
+            <div class="question-type-tile" onclick="addQuestion('trueFalse')"><div class="tile-icon">✅</div><span>صح / خطأ</span></div>
+            <div class="question-type-tile" onclick="addQuestion('short')"><div class="tile-icon">💬</div><span>إجابة قصيرة</span></div>
+            <div class="question-type-tile" onclick="addQuestion('long')"><div class="tile-icon">📝</div><span>إجابة مقالية</span></div>
+            <div class="question-type-tile" onclick="addQuestion('fill')"><div class="tile-icon">📋</div><span>إكمال الفراغ</span></div>
+            <div class="question-type-tile" onclick="addQuestion('matching')"><div class="tile-icon">🔗</div><span>مطابقة</span></div>
+            <div class="question-type-tile" onclick="addQuestion('ordering')"><div class="tile-icon">📊</div><span>ترتيب</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: Question Editor -->
+      <div class="exam-builder-main">
+        <div id="questionEditor">
+          <div class="empty-state" style="margin-top:60px;">
+            <div class="empty-state-icon">📝</div>
+            <h3 class="empty-state-title">ابدأ بإضافة أسئلة</h3>
+            <p class="empty-state-desc">اختر نوع السؤال من القائمة على اليسار لبدء بناء اختبارك</p>
+            <button class="btn btn-primary" onclick="addQuestion('mcq')">إضافة أول سؤال</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Settings -->
+      <div class="exam-builder-settings">
+        <div style="font-size:var(--font-size-sm);font-weight:700;color:var(--color-text-heading);margin-bottom:var(--spacing-lg);">إعدادات الاختبار</div>
+        <div class="form-group"><label class="form-label required">عنوان الاختبار</label><input type="text" class="form-input" id="examTitle" value="اختبار منتصف الفصل — الرياضيات"></div>
+        <div class="form-group"><label class="form-label">الكورس</label>
+          <select class="form-select" id="examCourse"></select>
+        </div>
+        <div class="form-group"><label class="form-label">نوع الاختبار</label>
+          <select class="form-select" id="examType">
+            <option>اختبار</option>
+            <option>كويز</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">المدة (دقيقة)</label><input type="number" class="form-input" id="examDuration" value="60"></div>
+          <div class="form-group"><label class="form-label">درجة النجاح (٪)</label><input type="number" class="form-input" id="examPassScore" value="60"></div>
+        </div>
+        <div class="form-group"><label class="form-label">عدد المحاولات المسموح</label>
+          <select class="form-select" id="examAttempts">
+            <option>١</option><option>٢</option><option>٣</option><option>غير محدود</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--spacing-sm);">
+          <div class="toggle-wrapper"><div class="toggle"><input type="checkbox" id="shuffleQ" checked><div class="toggle-track"></div></div><label class="toggle-label" for="shuffleQ">ترتيب عشوائي للأسئلة</label></div>
+          <div class="toggle-wrapper"><div class="toggle"><input type="checkbox" id="shuffleA" checked><div class="toggle-track"></div></div><label class="toggle-label" for="shuffleA">ترتيب عشوائي للإجابات</label></div>
+          <div class="toggle-wrapper"><div class="toggle"><input type="checkbox" id="showExplanation" checked><div class="toggle-track"></div></div><label class="toggle-label" for="showExplanation">عرض الشرح بعد التسليم</label></div>
+          <div class="toggle-wrapper"><div class="toggle"><input type="checkbox" id="showResult" checked><div class="toggle-track"></div></div><label class="toggle-label" for="showResult">عرض النتيجة فوراً</label></div>
+        </div>
+        <div class="form-group" style="margin-top:var(--spacing-lg);">
+          <label class="form-label">رسالة نجاح مخصصة</label>
+          <textarea class="form-textarea" rows="2" id="passMsg" placeholder="مثلاً: أحسنت! نتيجتك رائعة 🎉"></textarea>
+        </div>
+        <div style="padding:var(--spacing-md);background:var(--color-bg-secondary);border-radius:var(--radius-md);font-size:var(--font-size-xs);color:var(--color-text-muted);">
+          <strong>إجمالي النقاط:</strong> <span id="totalPointsDisplay">٠</span> نقطة
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const teacher = DB.getTeacher(DB.currentTeacher);
+const tCourses = DB.courses.filter(c => teacher.courses.includes(c.id));
+const courseSelect = document.getElementById('examCourse');
+tCourses.forEach(c => { const o=document.createElement('option'); o.value=c.id; o.textContent=c.title; courseSelect.appendChild(o); });
+
+let questions = [];
+let activeQIndex = -1;
+
+const TYPE_LABELS = {
+  mcq: 'اختيار من متعدد', trueFalse: 'صح / خطأ', short: 'إجابة قصيرة',
+  long: 'إجابة مقالية', fill: 'إكمال الفراغ', matching: 'مطابقة', ordering: 'ترتيب'
+};
+
+function addQuestion(type) {
+  const q = {
+    id: 'Q' + Date.now(), type, text: '', points: 10,
+    options: type==='mcq' ? ['','','',''] : [],
+    correct: type==='trueFalse' ? 'صح' : type==='mcq' ? 0 : '',
+    explanation: ''
+  };
+  questions.push(q);
+  activeQIndex = questions.length - 1;
+  renderQuestionList();
+  renderQuestionEditor();
+  updateTotalPoints();
+}
+
+function renderQuestionList() {
+  const list = document.getElementById('questionList');
+  list.innerHTML = questions.map((q, i) => `
+    <div class="question-list-item${i===activeQIndex?' active':''}" onclick="selectQuestion(${i})">
+      <div class="drag-handle">☰</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:11px;font-weight:700;color:var(--color-text-heading);">س${i+1}</div>
+        <div class="question-type-badge" style="font-size:10px;padding:2px 8px;">${TYPE_LABELS[q.type]}</div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--color-primary);">${q.points}ن</div>
+    </div>
+  `).join('');
+}
+
+function selectQuestion(index) {
+  activeQIndex = index;
+  renderQuestionList();
+  renderQuestionEditor();
+}
+
+function renderQuestionEditor() {
+  const editor = document.getElementById('questionEditor');
+  if (activeQIndex < 0 || !questions[activeQIndex]) return;
+  const q = questions[activeQIndex];
+
+  let answerSection = '';
+  if (q.type === 'mcq') {
+    answerSection = `
+      <div class="form-group"><label class="form-label">خيارات الإجابة</label>
+        ${q.options.map((opt, i) => `
+          <div class="option-row">
+            <input type="radio" name="correct_${q.id}" class="correct-radio" ${q.correct===i?'checked':''} onchange="setCorrect(${i})" title="الإجابة الصحيحة">
+            <input type="text" class="form-input" value="${opt}" placeholder="الخيار ${i+1}" oninput="updateOption(${i}, this.value)">
+            ${q.options.length > 2 ? `<button class="btn btn-ghost btn-icon btn-sm" onclick="removeOption(${i})">✕</button>` : ''}
+          </div>`).join('')}
+        ${q.options.length < 6 ? `<button class="btn btn-ghost btn-sm" onclick="addOption()">+ إضافة خيار</button>` : ''}
+      </div>`;
+  } else if (q.type === 'trueFalse') {
+    answerSection = `
+      <div class="form-group"><label class="form-label">الإجابة الصحيحة</label>
+        <div style="display:flex;gap:var(--spacing-md);">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="tf_${q.id}" ${q.correct==='صح'?'checked':''} onchange="questions[activeQIndex].correct='صح';renderQuestionEditor()"> <span class="badge badge-green">صح ✓</span></label>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;"><input type="radio" name="tf_${q.id}" ${q.correct==='خطأ'?'checked':''} onchange="questions[activeQIndex].correct='خطأ';renderQuestionEditor()"> <span class="badge badge-red">خطأ ✗</span></label>
+        </div>
+      </div>`;
+  } else if (q.type === 'short' || q.type === 'fill') {
+    answerSection = `
+      <div class="form-group"><label class="form-label">الإجابة الصحيحة</label>
+        <input type="text" class="form-input" value="${q.correct}" placeholder="أدخل الإجابة المتوقعة" oninput="questions[activeQIndex].correct=this.value">
+      </div>`;
+  } else if (q.type === 'long') {
+    answerSection = `<div style="padding:10px;background:rgba(var(--color-primary-rgb),0.04);border-radius:var(--radius-md);font-size:var(--font-size-xs);color:var(--color-text-muted);">ℹ️ الإجابة المقالية تتطلب تصحيحاً يدوياً من المعلم</div>`;
+  }
+
+  editor.innerHTML = `
+    <div class="question-editor">
+      <div class="question-editor-header">
+        <span class="question-type-badge">${TYPE_LABELS[q.type]}</span>
+        <span style="font-size:var(--font-size-sm);color:var(--color-text-muted);">سؤال ${activeQIndex+1} من ${questions.length}</span>
+        <button class="btn btn-danger btn-sm" style="margin-right:auto;" onclick="deleteQuestion(${activeQIndex})"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+      </div>
+      <div style="padding:var(--spacing-lg);">
+        <div class="form-group">
+          <label class="form-label required">نص السؤال</label>
+          <textarea class="form-textarea" rows="3" placeholder="أكتب سؤالك هنا..." oninput="questions[activeQIndex].text=this.value">${q.text}</textarea>
+        </div>
+        ${answerSection}
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">النقاط</label><input type="number" class="form-input" value="${q.points}" oninput="questions[activeQIndex].points=parseInt(this.value)||0;updateTotalPoints()"></div>
+        </div>
+        <div class="form-group"><label class="form-label">شرح الإجابة (اختياري)</label><textarea class="form-textarea" rows="2" placeholder="يظهر للطالب بعد التسليم..." oninput="questions[activeQIndex].explanation=this.value">${q.explanation}</textarea></div>
+      </div>
+    </div>
+  `;
+}
+
+function setCorrect(i) { questions[activeQIndex].correct = i; }
+function updateOption(i, val) { questions[activeQIndex].options[i] = val; }
+function addOption() { questions[activeQIndex].options.push(''); renderQuestionEditor(); }
+function removeOption(i) { questions[activeQIndex].options.splice(i,1); if(questions[activeQIndex].correct>=i)questions[activeQIndex].correct=0; renderQuestionEditor(); }
+
+async function deleteQuestion(i) {
+  const ok = await Modal.confirm({ title:'حذف السؤال', message:'هل تريد حذف هذا السؤال؟', confirmText:'حذف', type:'danger' });
+  if (!ok) return;
+  questions.splice(i,1);
+  activeQIndex = Math.max(0, i-1);
+  if (!questions.length) { activeQIndex=-1; document.getElementById('questionEditor').innerHTML = '<div class="empty-state" style="margin-top:60px;"><div class="empty-state-icon">📝</div><h3 class="empty-state-title">لا توجد أسئلة</h3><p class="empty-state-desc">أضف سؤالاً جديداً من نوع الأسئلة على اليسار</p></div>'; }
+  else renderQuestionEditor();
+  renderQuestionList();
+  updateTotalPoints();
+}
+
+function updateTotalPoints() {
+  const total = questions.reduce((a,q)=>a+q.points,0);
+  document.getElementById('totalPointsDisplay').textContent = total.toLocaleString('ar-EG');
+}
+
+function saveDraft() {
+  const title = document.getElementById('examTitle').value;
+  if (!title) { Toast.error('يرجى إدخال عنوان الاختبار'); return; }
+  Toast.success(`تم حفظ المسودة: "${title}"`, 'تم الحفظ');
+}
+
+function publishExam() {
+  const title = document.getElementById('examTitle').value;
+  if (!title) { Toast.error('يرجى إدخال عنوان الاختبار'); return; }
+  if (!questions.length) { Toast.error('أضف سؤالاً واحداً على الأقل'); return; }
+  Toast.success(`تم نشر الاختبار "${title}" بنجاح! 🎉`, 'تم النشر');
+  setTimeout(() => window.location.href = 'exams.html', 1500);
+}
+
+// Load sample questions from E1
+const sample = DB.exams.find(e=>e.id==='E1');
+if (sample) {
+  questions = DB.questions.filter(q=>q.examId==='E1').map(q=>({...q}));
+  if (questions.length) { activeQIndex=0; renderQuestionList(); renderQuestionEditor(); updateTotalPoints(); }
+}
+</script>
+</body></html>

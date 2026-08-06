@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+      <a href="exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+      <a href="schedule.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/></svg><span class="sidebar-link-label">الجدول الزمني</span></a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/></svg><span class="sidebar-link-label">المالية</span></a>
+      <a href="settings.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="sidebar-link-label">الإعدادات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div><div class="sidebar-user-role">معلم</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right"><button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="page-breadcrumb"><div class="page-breadcrumb-title">الإعدادات</div><div class="page-breadcrumb-sub">إدارة حسابك وتفضيلاتك</div></div></div>
+      <div class="top-header-left"><button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button><a href="../login.html" class="btn btn-ghost btn-sm">خروج</a></div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header"><div class="page-header-info"><h1>الإعدادات</h1><p>تحكم في حسابك ومنصتك</p></div></div>
+
+      <div class="settings-layout">
+        <!-- Settings Nav -->
+        <div class="settings-nav">
+          <div class="settings-nav-item active" onclick="showSection('profile',this)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>الملف الشخصي</div>
+          <div class="settings-nav-item" onclick="showSection('account',this)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>الأمان</div>
+          <div class="settings-nav-item" onclick="showSection('notifications',this)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>الإشعارات</div>
+          <div class="settings-nav-item" onclick="showSection('appearance',this)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 10 10 0 1 1 0-20"/></svg>المظهر</div>
+          <div class="settings-nav-item" onclick="showSection('billing',this)"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>الاشتراك</div>
+          <div class="settings-nav-item" onclick="showSection('danger',this)" style="color:var(--color-danger);"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>منطقة الخطر</div>
+        </div>
+
+        <!-- Settings Content -->
+        <div id="settingsContent"></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav"><div class="bottom-nav-items">
+    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكورسات</span></a>
+    <a href="students.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>الطلاب</span></a>
+    <a href="finance.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/></svg><span>المالية</span></a>
+    <a href="settings.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span></a>
+  </div></nav>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+const teacher = DB.getTeacher(DB.currentTeacher);
+
+const sections = {
+  profile: `
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">الملف الشخصي</h2></div>
+      <div style="display:flex;gap:var(--spacing-xl);margin-bottom:var(--spacing-xl);align-items:flex-start;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div class="avatar-placeholder lg" style="margin:0 auto var(--spacing-sm);">${teacher.initials}</div>
+          <button class="btn btn-ghost btn-sm" onclick="Toast.info('جاري فتح محرر الصورة...')">تغيير الصورة</button>
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <div class="grid-2">
+            <div class="form-group"><label class="form-label">الاسم الكامل</label><input type="text" class="form-input" value="${teacher.name}"></div>
+            <div class="form-group"><label class="form-label">البريد الإلكتروني</label><input type="email" class="form-input" value="${teacher.email}"></div>
+            <div class="form-group"><label class="form-label">رقم الهاتف</label><input type="tel" class="form-input" value="${teacher.phone}"></div>
+            <div class="form-group"><label class="form-label">التخصص</label><input type="text" class="form-input" value="${teacher.specialization}"></div>
+          </div>
+          <div class="form-group"><label class="form-label">نبذة تعريفية</label><textarea class="form-textarea" rows="3">${teacher.bio}</textarea></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="saveProfile()">حفظ التغييرات</button></div>
+    </div>`,
+
+  account: `
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">الأمان وكلمة المرور</h2></div>
+      <div class="form-group"><label class="form-label">كلمة المرور الحالية</label><input type="password" class="form-input" placeholder="●●●●●●●●"></div>
+      <div class="form-group"><label class="form-label">كلمة المرور الجديدة</label><input type="password" class="form-input" placeholder="●●●●●●●●" id="newPass"></div>
+      <div class="form-group"><label class="form-label">تأكيد كلمة المرور الجديدة</label><input type="password" class="form-input" placeholder="●●●●●●●●" id="confirmPass"></div>
+      <div style="margin-bottom:var(--spacing-lg);">
+        <div class="toggle-wrapper mb-md"><div class="toggle"><input type="checkbox" id="twoFa"><div class="toggle-track"></div></div><label class="toggle-label" for="twoFa">تفعيل التحقق الثنائي (2FA)</label></div>
+        <div class="toggle-wrapper"><div class="toggle"><input type="checkbox" id="loginNotif" checked><div class="toggle-track"></div></div><label class="toggle-label" for="loginNotif">إشعار عند تسجيل دخول جديد</label></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;"><button class="btn btn-primary" onclick="changePass()">تغيير كلمة المرور</button></div>
+    </div>`,
+
+  notifications: `
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">إعدادات الإشعارات</h2></div>
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-md);">
+        ${[
+          { id:'n1', label:'انضمام طالب جديد', checked:true },
+          { id:'n2', label:'دفعة مالية واردة', checked:true },
+          { id:'n3', label:'دفعة متأخرة', checked:true },
+          { id:'n4', label:'تسليم اختبار', checked:true },
+          { id:'n5', label:'تذكير الجلسات (قبل ساعة)', checked:true },
+          { id:'n6', label:'إشعارات التطبيق', checked:false },
+          { id:'n7', label:'ملخص يومي بالبريد الإلكتروني', checked:false },
+        ].map(n=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:var(--spacing-sm) 0;border-bottom:1px solid var(--color-border);">
+          <span style="font-size:var(--font-size-sm);color:var(--color-text-secondary);">${n.label}</span>
+          <div class="toggle"><input type="checkbox" id="${n.id}" ${n.checked?'checked':''}><div class="toggle-track"></div></div>
+        </div>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:var(--spacing-lg);"><button class="btn btn-primary" onclick="Toast.success('تم حفظ إعدادات الإشعارات')">حفظ</button></div>
+    </div>`,
+
+  appearance: `
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">المظهر والألوان</h2></div>
+      <div class="form-group"><label class="form-label">الوضع الليلي</label>
+        <div style="display:flex;gap:var(--spacing-md);">
+          <label style="flex:1;padding:var(--spacing-md);border:2px solid var(--color-border);border-radius:var(--radius-lg);cursor:pointer;text-align:center;" id="lightTheme">
+            <div style="font-size:24px;margin-bottom:6px;">☀️</div>
+            <div style="font-size:var(--font-size-sm);font-weight:600;">فاتح</div>
+          </label>
+          <label style="flex:1;padding:var(--spacing-md);border:2px solid var(--color-border);border-radius:var(--radius-lg);cursor:pointer;text-align:center;" id="darkTheme">
+            <div style="font-size:24px;margin-bottom:6px;">🌙</div>
+            <div style="font-size:var(--font-size-sm);font-weight:600;">داكن</div>
+          </label>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">لون التمييز</label>
+        <div style="display:flex;gap:var(--spacing-sm);flex-wrap:wrap;">
+          ${['#1E3A8A','#0EA5E9','#10B981','#7C3AED','#F59E0B','#F43F5E'].map((c,i)=>`<div onclick="setAccent('${c}')" style="width:36px;height:36px;border-radius:50%;background:${c};cursor:pointer;border:2px solid ${i===0?'white':'transparent'};box-shadow:${i===0?`0 0 0 2px ${c}`:'none'};transition:all 0.2s;"></div>`).join('')}
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">حجم الخط</label>
+        <div style="display:flex;align-items:center;gap:var(--spacing-md);">
+          <span style="font-size:12px;">أ</span>
+          <input type="range" min="12" max="18" value="14" style="flex:1;" oninput="document.documentElement.style.fontSize=this.value+'px'">
+          <span style="font-size:18px;">أ</span>
+        </div>
+      </div>
+    </div>`,
+
+  billing: `
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">الاشتراك والفوترة</h2></div>
+      <div style="padding:var(--spacing-lg);background:var(--gradient-primary);border-radius:var(--radius-xl);color:white;margin-bottom:var(--spacing-lg);">
+        <div style="font-size:var(--font-size-xs);opacity:0.8;margin-bottom:4px;">خطتك الحالية</div>
+        <div style="font-size:var(--font-size-2xl);font-weight:900;">احترافي</div>
+        <div style="font-size:var(--font-size-sm);opacity:0.8;margin-top:4px;">٢٩٩ ج.م / شهر • تجدد في ٢٠٢٦/٩/١</div>
+        <div style="display:flex;gap:var(--spacing-md);margin-top:var(--spacing-md);">
+          <div style="font-size:var(--font-size-xs);background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:var(--radius-full);">كورسات غير محدودة</div>
+          <div style="font-size:var(--font-size-xs);background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:var(--radius-full);">AI مفعّل</div>
+        </div>
+      </div>
+      <div class="card-header mb-md"><h3 style="font-size:var(--font-size-sm);font-weight:700;">سجل الفواتير</h3></div>
+      ${['2026-08-01','2026-07-01','2026-06-01'].map(d=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:var(--spacing-md);border-bottom:1px solid var(--color-border);">
+          <div><div style="font-size:var(--font-size-sm);font-weight:600;">اشتراك شهري — احترافي</div><div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${new Date(d).toLocaleDateString('ar-EG',{month:'long',year:'numeric'})}</div></div>
+          <div style="display:flex;align-items:center;gap:var(--spacing-md);">
+            <span style="font-weight:700;">٢٩٩ ج.م</span>
+            <span class="badge badge-green">مدفوع</span>
+            <button class="btn btn-ghost btn-sm" onclick="Toast.info('جاري تنزيل الفاتورة...')"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
+          </div>
+        </div>`).join('')}
+      <div style="display:flex;gap:var(--spacing-md);margin-top:var(--spacing-lg);">
+        <button class="btn btn-outline" onclick="Toast.info('سيتم إلغاء تجديد الاشتراك')">إلغاء الاشتراك</button>
+        <button class="btn btn-primary" onclick="Toast.info('جاري ترقية خطتك...')">الترقية لمؤسسي</button>
+      </div>
+    </div>`,
+
+  danger: `
+    <div class="card" style="border-color:rgba(244,63,94,0.3);">
+      <div class="card-header"><h2 class="card-title" style="color:var(--color-danger);">⚠️ منطقة الخطر</h2></div>
+      <div style="display:flex;flex-direction:column;gap:var(--spacing-md);">
+        <div style="padding:var(--spacing-lg);border:1px solid var(--color-border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-md);flex-wrap:wrap;">
+          <div><div style="font-weight:700;margin-bottom:4px;">تصدير بياناتك</div><div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">تنزيل نسخة من جميع بياناتك كملف ZIP</div></div>
+          <button class="btn btn-secondary" onclick="Toast.info('جاري تصدير البيانات...')">تصدير</button>
+        </div>
+        <div style="padding:var(--spacing-lg);border:1px solid rgba(244,63,94,0.3);border-radius:var(--radius-lg);background:rgba(244,63,94,0.03);display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-md);flex-wrap:wrap;">
+          <div><div style="font-weight:700;margin-bottom:4px;color:var(--color-danger);">حذف الحساب نهائياً</div><div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">هذا الإجراء لا يمكن التراجع عنه — ستُحذف جميع بياناتك</div></div>
+          <button class="btn btn-danger" onclick="confirmDelete()">حذف الحساب</button>
+        </div>
+      </div>
+    </div>`,
+};
+
+function showSection(section, btn) {
+  document.querySelectorAll('.settings-nav-item').forEach(el => el.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('settingsContent').innerHTML = sections[section] || '';
+  document.getElementById('settingsContent').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function saveProfile() { Toast.success('تم حفظ الملف الشخصي بنجاح'); }
+function changePass() {
+  const np = document.getElementById('newPass')?.value;
+  const cp = document.getElementById('confirmPass')?.value;
+  if (!np) { Toast.error('يرجى إدخال كلمة المرور الجديدة'); return; }
+  if (np !== cp) { Toast.error('كلمتا المرور غير متطابقتين'); return; }
+  Toast.success('تم تغيير كلمة المرور بنجاح');
+}
+function setAccent(color) { document.documentElement.style.setProperty('--color-primary', color); Toast.info('تم تغيير اللون'); }
+
+async function confirmDelete() {
+  const ok = await Modal.confirm({ title:'حذف الحساب', message:'هذا الإجراء لا يمكن التراجع عنه. سيتم حذف جميع بياناتك نهائياً.', confirmText:'نعم، احذف الحساب', cancelText:'إلغاء', type:'danger' });
+  if (ok) Toast.success('تم إرسال طلب حذف الحساب — ستتلقى رسالة تأكيد على بريدك');
+}
+
+// Default section
+showSection('profile', document.querySelector('.settings-nav-item'));
+</script>
+</body></html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محتوى الكورس — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <style>
+    /* ─── Course Content Layout ─── */
+    body { overflow: hidden; }
+    .course-layout { display: grid; grid-template-columns: 320px 1fr; height: 100vh; overflow: hidden; }
+    
+    /* Playlist sidebar */
+    .playlist-sidebar { background: var(--color-bg-elevated); border-left: 1px solid var(--color-border); display: flex; flex-direction: column; overflow: hidden; }
+    .playlist-header { padding: var(--spacing-md); border-bottom: 1px solid var(--color-border); flex-shrink: 0; }
+    .playlist-back { display: flex; align-items: center; gap: var(--spacing-sm); color: var(--color-text-muted); font-size: var(--font-size-sm); text-decoration: none; margin-bottom: var(--spacing-sm); }
+    .playlist-back:hover { color: var(--color-primary); }
+    .playlist-course-title { font-size: var(--font-size-md); font-weight: 800; color: var(--color-text-heading); }
+    .playlist-progress-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-text-muted); margin: var(--spacing-xs) 0 4px; }
+    .playlist-sessions { flex: 1; overflow-y: auto; }
+    .playlist-session { padding: var(--spacing-sm) var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm); cursor: pointer; border-bottom: 1px solid var(--color-border); transition: background 0.15s; }
+    .playlist-session:hover { background: var(--color-bg-secondary); }
+    .playlist-session.active { background: rgba(var(--color-primary-rgb), 0.07); border-right: 3px solid var(--color-primary); }
+    .playlist-session-num { font-size: 11px; font-weight: 700; color: var(--color-text-muted); width: 18px; flex-shrink: 0; text-align: center; }
+    .playlist-session.active .playlist-session-num { color: var(--color-primary); }
+    .playlist-session-info { flex: 1; min-width: 0; }
+    .playlist-session-title { font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .playlist-session.active .playlist-session-title { color: var(--color-primary); }
+    .playlist-session-meta { font-size: 10px; color: var(--color-text-muted); margin-top: 1px; }
+    .playlist-session-status { font-size: 14px; flex-shrink: 0; }
+
+    /* Main player area */
+    .player-area { display: flex; flex-direction: column; overflow: hidden; }
+    .player-topbar { background: var(--color-bg-elevated); border-bottom: 1px solid var(--color-border); padding: 8px var(--spacing-md); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+    .player-topbar-title { font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-heading); }
+
+    /* Video container */
+    .video-wrapper { background: #000; aspect-ratio: 16/9; position: relative; flex-shrink: 0; max-height: 45vh; display: flex; align-items: center; justify-content: center; }
+    .video-placeholder { text-align: center; color: rgba(255,255,255,0.9); }
+    .video-placeholder-icon { font-size: 56px; margin-bottom: var(--spacing-sm); cursor: pointer; transition: transform 0.2s; display: block; }
+    .video-placeholder-icon:hover { transform: scale(1.1); }
+    .video-title-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: var(--spacing-md); color: white; font-size: var(--font-size-sm); font-weight: 700; }
+
+    /* Custom video controls */
+    .video-controls { background: #111; padding: 6px var(--spacing-md); display: flex; align-items: center; gap: var(--spacing-sm); flex-shrink: 0; }
+    .video-progress-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; cursor: pointer; position: relative; }
+    .video-progress-fill { height: 100%; background: var(--color-accent); border-radius: 2px; width: 0%; transition: width 0.5s; position: relative; }
+    .video-progress-fill::after { content:''; position:absolute; right:-5px; top:-4px; width:12px; height:12px; border-radius:50%; background:var(--color-accent); }
+    .vc-btn { background: none; border: none; color: rgba(255,255,255,0.8); cursor: pointer; padding: 4px; font-size: 13px; transition: color 0.15s; }
+    .vc-btn:hover { color: white; }
+    .vc-time { color: rgba(255,255,255,0.6); font-size: 11px; min-width: 70px; }
+    .speed-btn { background: rgba(255,255,255,0.1); border: none; color: white; font-size: 11px; padding: 2px 8px; border-radius: 3px; cursor: pointer; }
+    .speed-btn:hover { background: rgba(255,255,255,0.2); }
+
+    /* Tabs panel */
+    .content-tabs { flex: 1; overflow-y: auto; background: var(--color-bg-primary); }
+    .content-tab-list { display: flex; border-bottom: 2px solid var(--color-border); background: var(--color-bg-elevated); padding: 0 var(--spacing-md); gap: var(--spacing-sm); flex-shrink: 0; position: sticky; top: 0; z-index: 5; }
+    .content-tab-btn { padding: var(--spacing-sm) var(--spacing-md); font-size: var(--font-size-sm); font-weight: 600; color: var(--color-text-muted); border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; background: none; border-top: none; border-right: none; border-left: none; transition: color 0.2s; white-space: nowrap; font-family: inherit; }
+    .content-tab-btn.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+    .content-tab-panel { padding: var(--spacing-lg); display: none; }
+    .content-tab-panel.active { display: block; }
+
+    /* AI analysis */
+    .ai-analysis-btn { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-md) var(--spacing-xl); background: var(--gradient-primary); color: white; border: none; border-radius: var(--radius-lg); font-size: var(--font-size-md); font-weight: 700; cursor: pointer; font-family: inherit; margin-bottom: var(--spacing-lg); transition: opacity 0.2s; }
+    .ai-analysis-btn:hover { opacity: 0.9; }
+    .ai-result { border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--spacing-md); }
+    .ai-result-header { background: var(--color-bg-secondary); padding: var(--spacing-sm) var(--spacing-md); font-size: var(--font-size-sm); font-weight: 700; color: var(--color-text-heading); display: flex; justify-content: space-between; align-items: center; }
+    .ai-result-body { padding: var(--spacing-md); color: var(--color-text-secondary); font-size: var(--font-size-sm); line-height: 2; }
+
+    /* Transcript */
+    .transcript-line { padding: 4px var(--spacing-sm); border-radius: var(--radius-sm); cursor: pointer; font-size: var(--font-size-sm); display: flex; gap: var(--spacing-sm); align-items: start; }
+    .transcript-line:hover { background: var(--color-bg-secondary); }
+    .transcript-line.current { background: rgba(var(--color-primary-rgb), 0.08); }
+    .transcript-ts { color: var(--color-primary); font-size: 11px; font-weight: 700; min-width: 50px; flex-shrink: 0; }
+
+    /* Notes */
+    .note-item { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--spacing-md); margin-bottom: var(--spacing-sm); background: var(--color-bg-elevated); }
+    .note-timestamp { display: inline-flex; align-items: center; gap: 4px; background: rgba(var(--color-primary-rgb),0.08); color: var(--color-primary); padding: 2px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 700; cursor: pointer; margin-bottom: var(--spacing-xs); }
+    .note-text { font-size: var(--font-size-sm); color: var(--color-text-secondary); line-height: 1.7; }
+
+    /* Quiz */
+    .quiz-option { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-md); border: 1.5px solid var(--color-border); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); cursor: pointer; transition: all 0.2s; }
+    .quiz-option:hover { border-color: var(--color-primary); background: rgba(var(--color-primary-rgb),0.02); }
+    .quiz-option.correct { border-color: var(--color-success); background: rgba(16,185,129,0.05); }
+    .quiz-option.wrong { border-color: var(--color-danger); background: rgba(244,63,94,0.05); }
+    .quiz-option input { accent-color: var(--color-primary); }
+
+    /* AI Chat */
+    .ai-chat-msg { display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); }
+    .ai-chat-msg.user { flex-direction: row-reverse; }
+    .ai-chat-avatar { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; background: var(--gradient-primary); display: flex; align-items: center; justify-content: center; font-size: 14px; color: white; }
+    .ai-chat-msg.user .ai-chat-avatar { background: var(--gradient-success); }
+    .ai-chat-bubble { max-width: 80%; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-lg); font-size: var(--font-size-sm); line-height: 1.7; background: var(--color-bg-secondary); color: var(--color-text-secondary); }
+    .ai-chat-msg.user .ai-chat-bubble { background: rgba(var(--color-primary-rgb),0.1); color: var(--color-text-primary); }
+    .typing-indicator { display: flex; gap: 4px; align-items: center; padding: var(--spacing-sm); }
+    .typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text-muted); animation: typingBounce 1.2s infinite; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .course-layout { grid-template-columns: 1fr; height: auto; }
+      .playlist-sidebar { display: none; }
+      .video-wrapper { max-height: none; aspect-ratio: 16/9; }
+    }
+  </style>
+</head>
+<body data-portal="student">
+<div class="course-layout">
+
+  <!-- ── PLAYLIST SIDEBAR ── -->
+  <div class="playlist-sidebar">
+    <div class="playlist-header">
+      <a href="my-courses.html" class="playlist-back">
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        العودة لكورساتي
+      </a>
+      <div class="playlist-course-title" id="sidebarCourseTitle">تحميل...</div>
+      <div class="playlist-progress-row">
+        <span>التقدم</span>
+        <span id="sidebarProgress">٠٪</span>
+      </div>
+      <div class="progress"><div class="progress-bar" id="sidebarProgressBar" style="width:0%"></div></div>
+    </div>
+    <div class="playlist-sessions" id="playlistSessions">
+      <!-- Filled via JS -->
+    </div>
+  </div>
+
+  <!-- ── PLAYER AREA ── -->
+  <div class="player-area">
+    <!-- Top bar -->
+    <div class="player-topbar">
+      <div style="display:flex; align-items:center; gap:var(--spacing-sm);">
+        <button class="btn btn-ghost btn-icon btn-sm" onclick="document.querySelector('.playlist-sidebar').style.display='flex'" title="قائمة الجلسات" style="display:none;" id="mobilePlaylistBtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+        </button>
+        <div class="player-topbar-title" id="topbarTitle">تحميل...</div>
+      </div>
+      <div style="display:flex; gap:var(--spacing-sm);">
+        <button class="header-btn" data-dark-toggle>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/></svg>
+        </button>
+        <a href="dashboard.html" class="btn btn-ghost btn-sm">خروج</a>
+      </div>
+    </div>
+
+    <!-- Video player (custom styled) -->
+    <div class="video-wrapper" id="videoWrapper">
+      <div class="video-placeholder">
+        <span class="video-placeholder-icon" id="playBtn" onclick="togglePlay()">▶️</span>
+        <div id="videoSessionLabel" style="font-size:var(--font-size-sm);opacity:0.8;">جاري التحميل...</div>
+      </div>
+      <div class="video-title-overlay" id="videoTitleOverlay">الجلسة الأولى</div>
+    </div>
+    <!-- Custom Controls -->
+    <div class="video-controls">
+      <button class="vc-btn" onclick="togglePlay()" title="تشغيل/إيقاف">
+        <svg id="playIconSvg" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+      </button>
+      <div class="vc-time" id="vcTime">٠:٠٠ / ١:٠٠:٠٠</div>
+      <div class="video-progress-bar" onclick="seekVideo(event)">
+        <div class="video-progress-fill" id="progressFill"></div>
+      </div>
+      <button class="vc-btn" title="صوت">🔊</button>
+      <select class="speed-btn" onchange="changeSpeed(this.value)" title="سرعة التشغيل">
+        <option value="0.75">٠.٧٥×</option>
+        <option value="1" selected>١×</option>
+        <option value="1.25">١.٢٥×</option>
+        <option value="1.5">١.٥×</option>
+        <option value="2">٢×</option>
+      </select>
+      <button class="vc-btn" title="ملء الشاشة" onclick="Toast.info('وضع ملء الشاشة')">⛶</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="content-tabs">
+      <div class="content-tab-list">
+        <button class="content-tab-btn active" onclick="switchTab('desc', this)">وصف الجلسة</button>
+        <button class="content-tab-btn" onclick="switchTab('ai', this)">🤖 تحليل AI</button>
+        <button class="content-tab-btn" onclick="switchTab('quiz', this)">اختبار قصير</button>
+        <button class="content-tab-btn" onclick="switchTab('notes', this)">ملاحظاتي</button>
+      </div>
+
+      <!-- Description Tab -->
+      <div class="content-tab-panel active" id="tab-desc">
+        <h2 id="descTitle" style="font-size:var(--font-size-xl); font-weight:900; color:var(--color-text-heading); margin-bottom:var(--spacing-md);"></h2>
+        <p id="descText" style="color:var(--color-text-secondary); line-height:2; font-size:var(--font-size-md); margin-bottom:var(--spacing-lg);"></p>
+        <div id="attachments"></div>
+        <div style="display:flex; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+          <button class="btn btn-outline btn-sm" onclick="prevSession()">الجلسة السابقة</button>
+          <button class="btn btn-primary btn-sm" onclick="nextSession()">الجلسة التالية</button>
+        </div>
+      </div>
+
+      <!-- AI Tab -->
+      <div class="content-tab-panel" id="tab-ai">
+        <button class="ai-analysis-btn" id="analyzeBtn" onclick="runAIAnalysis()">
+          <span>🤖</span> تحليل الجلسة بالذكاء الاصطناعي
+        </button>
+        <div id="aiResults" style="display:none;">
+          <div class="ai-result">
+            <div class="ai-result-header">ملخص الجلسة <button class="btn btn-ghost btn-sm" onclick="Toast.info('تم النسخ!')">نسخ</button></div>
+            <div class="ai-result-body" id="aiSummary"></div>
+          </div>
+          <div class="ai-result">
+            <div class="ai-result-header">النقاط الرئيسية</div>
+            <div class="ai-result-body" id="aiKeyPoints"></div>
+          </div>
+          <div class="ai-result">
+            <div class="ai-result-header">
+              النسخة النصية (Transcript)
+              <button class="btn btn-ghost btn-sm" onclick="Toast.info('تم النسخ!')">نسخ</button>
+            </div>
+            <div class="ai-result-body" id="aiTranscript" style="max-height:200px; overflow-y:auto;"></div>
+          </div>
+
+          <!-- Ask AI -->
+          <div class="ai-result">
+            <div class="ai-result-header">اسأل عن الجلسة</div>
+            <div class="ai-result-body">
+              <div id="aiChat" style="max-height:200px; overflow-y:auto; margin-bottom:var(--spacing-md);"></div>
+              <div style="display:flex; gap:var(--spacing-sm);">
+                <input type="text" class="form-input" id="aiQuestion" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter') askAI()">
+                <button class="btn btn-primary" onclick="askAI()">إرسال</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Tab -->
+      <div class="content-tab-panel" id="tab-quiz">
+        <div id="quizArea">
+          <div style="text-align:center; padding:var(--spacing-2xl) 0;">
+            <div style="font-size:48px; margin-bottom:var(--spacing-md);">📝</div>
+            <h3 style="font-size:var(--font-size-lg); font-weight:700; margin-bottom:var(--spacing-sm);">اختبار الجلسة</h3>
+            <p style="color:var(--color-text-muted); margin-bottom:var(--spacing-lg);">أتمم مشاهدة الجلسة أولاً ثم ابدأ الاختبار</p>
+            <button class="btn btn-primary" onclick="startSessionQuiz()">ابدأ الاختبار القصير</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes Tab -->
+      <div class="content-tab-panel" id="tab-notes">
+        <div style="margin-bottom:var(--spacing-lg);">
+          <div style="display:flex; align-items:center; gap:var(--spacing-sm); margin-bottom:var(--spacing-sm);">
+            <button class="btn btn-primary btn-sm" onclick="addNote()">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              إضافة ملاحظة عند ٠:٣٢
+            </button>
+            <span style="font-size:var(--font-size-xs); color:var(--color-text-muted);">الوقت الحالي يُضاف تلقائياً</span>
+          </div>
+          <textarea class="form-textarea" id="newNoteText" rows="3" placeholder="اكتب ملاحظتك هنا..." style="margin-bottom:var(--spacing-sm);"></textarea>
+        </div>
+        <div id="sessionNotesList">
+          <!-- Filled via JS -->
+        </div>
+      </div>
+    </div><!-- /content-tabs -->
+  </div><!-- /player-area -->
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const params = new URLSearchParams(window.location.search);
+const courseId = params.get('id') || 'C1';
+const course = DB.getCourse(courseId);
+const student = DB.getStudent(DB.currentStudent);
+const sessions = DB.getCourseSessions(courseId);
+let activeSessionIndex = parseInt(params.get('session') || '0');
+let isPlaying = false;
+let videoProgress = 0;
+let progressInterval = null;
+
+// ── Populate Playlist ─────────────────────────────────
+function renderPlaylist() {
+  if (!course) return;
+  document.getElementById('sidebarCourseTitle').textContent = course.title;
+  const completedSessions = sessions.filter(s => s.status === 'completed').length;
+  const pct = Math.round((completedSessions / sessions.length) * 100) || 0;
+  document.getElementById('sidebarProgress').textContent = pct + '٪';
+  document.getElementById('sidebarProgressBar').style.width = pct + '%';
+
+  const list = document.getElementById('playlistSessions');
+  list.innerHTML = sessions.map((s, i) => {
+    const statusIcon = s.status === 'completed' ? '✅' : s.status === 'upcoming' ? '⏳' : '▶️';
+    return `
+      <div class="playlist-session ${i === activeSessionIndex ? 'active' : ''}" id="pls_${i}" onclick="loadSession(${i})">
+        <div class="playlist-session-num">${i + 1}</div>
+        <div class="playlist-session-info">
+          <div class="playlist-session-title">${s.title}</div>
+          <div class="playlist-session-meta">${s.duration} دقيقة • ${s.date}</div>
+        </div>
+        <div class="playlist-session-status">${statusIcon}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ── Load a session ─────────────────────────────────
+function loadSession(index) {
+  activeSessionIndex = index;
+  const s = sessions[index];
+  if (!s) return;
+
+  // Update active state
+  document.querySelectorAll('.playlist-session').forEach((el, i) => el.classList.toggle('active', i === index));
+  document.getElementById('topbarTitle').textContent = s.title;
+  document.getElementById('videoTitleOverlay').textContent = s.title;
+  document.getElementById('videoSessionLabel').textContent = s.title;
+  document.getElementById('descTitle').textContent = s.title;
+  document.getElementById('descText').textContent = `في هذه الجلسة نتناول موضوع "${s.title}" بالتفصيل، مع شرح وافٍ وأمثلة تطبيقية تُمكّن الطالب من الفهم العميق للمادة.`;
+
+  // Attachments
+  const attEl = document.getElementById('attachments');
+  attEl.innerHTML = s.attachments?.length ? `
+    <div style="font-weight:700;font-size:var(--font-size-sm);margin-bottom:var(--spacing-sm);">المرفقات</div>
+    ${s.attachments.map(a=>`<a href="#" style="display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:var(--color-bg-secondary);border-radius:var(--radius-full);font-size:12px;color:var(--color-primary);margin-left:8px;" onclick="Toast.info('جاري تنزيل ${a}')">📎 ${a}</a>`).join('')}
+  ` : '';
+
+  // Reset player
+  isPlaying = false;
+  videoProgress = 0;
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('playBtn').textContent = '▶️';
+  document.getElementById('playIconSvg').innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>';
+  document.getElementById('vcTime').textContent = `٠:٠٠ / ${formatDuration(s.duration)}`;
+
+  // Reset AI results
+  document.getElementById('aiResults').style.display = 'none';
+  document.getElementById('analyzeBtn').style.display = 'flex';
+
+  // Load notes
+  renderSessionNotes(s.id);
+}
+
+function formatDuration(mins) {
+  const h = Math.floor(mins/60);
+  const m = mins % 60;
+  return h > 0 ? `${h}:${String(m).padStart(2,'0')}:٠٠` : `٠:${String(m).padStart(2,'0')}:٠٠`;
+}
+
+// ── Fake Video Playback ────────────────────────────
+function togglePlay() {
+  isPlaying = !isPlaying;
+  const btn = document.getElementById('playBtn');
+  const icon = document.getElementById('playIconSvg');
+  if (isPlaying) {
+    btn.textContent = '⏸️';
+    icon.innerHTML = '<line x1="6" y1="4" x2="6" y2="20"/><line x1="18" y1="4" x2="18" y2="20"/>';
+    progressInterval = setInterval(() => {
+      videoProgress = Math.min(videoProgress + 0.5, 100);
+      document.getElementById('progressFill').style.width = videoProgress + '%';
+      const s = sessions[activeSessionIndex];
+      if (s) {
+        const elapsed = Math.round((videoProgress / 100) * s.duration * 60);
+        const m = Math.floor(elapsed / 60);
+        const sec = elapsed % 60;
+        document.getElementById('vcTime').textContent = `${m}:${String(sec).padStart(2,'0')} / ${formatDuration(s.duration)}`;
+      }
+      if (videoProgress >= 100) { clearInterval(progressInterval); isPlaying = false; btn.textContent = '▶️'; icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>'; }
+    }, 200);
+  } else {
+    btn.textContent = '▶️';
+    icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/>';
+    clearInterval(progressInterval);
+  }
+}
+
+function seekVideo(event) {
+  const bar = event.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  const pct = ((rect.right - event.clientX) / rect.width) * 100;
+  videoProgress = Math.max(0, Math.min(100, pct));
+  document.getElementById('progressFill').style.width = videoProgress + '%';
+}
+
+function changeSpeed(val) { Toast.info('سرعة التشغيل: ' + val + '×'); }
+
+function prevSession() {
+  if (activeSessionIndex > 0) loadSession(activeSessionIndex - 1);
+  else Toast.info('هذه أول جلسة في الكورس');
+}
+function nextSession() {
+  if (activeSessionIndex < sessions.length - 1) loadSession(activeSessionIndex + 1);
+  else Toast.success('🎉 انتهيت من جميع جلسات الكورس!');
+}
+
+// ── Tab Switching ──────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.content-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.content-tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tab)?.classList.add('active');
+}
+
+// ── AI Analysis ────────────────────────────────────
+const aiResponses = [
+  'هذه الجلسة تغطي المفاهيم الأساسية بشكل منهجي ومنظم مع تطبيقات عملية.',
+  'النقاط الرئيسية تشمل: التعريف بالمفهوم، التطبيقات، والأمثلة الحلّية.',
+  'سيتمكن الطالب بعد هذه الجلسة من حل مسائل متقدمة بشكل مستقل.'
+];
+
+const transcriptLines = [
+  { ts: '٠:٠٠', text: 'مرحباً بكم في الجلسة الجديدة...' },
+  { ts: '٠:٣٢', text: 'سنبدأ اليوم بمناقشة المفاهيم الأساسية...' },
+  { ts: '١:١٥', text: 'المعادلة الأساسية هي: f(x) = x² + 2x + 1' },
+  { ts: '٢:٠٠', text: 'الآن نطبق هذا المفهوم على مثال عملي...' },
+  { ts: '٣:٤٥', text: 'هذا هو الحل الصحيح، لاحظوا معي...' },
+  { ts: '٥:١٠', text: 'في المرة القادمة سنتناول موضوعاً أكثر تعقيداً...' },
+];
+
+function runAIAnalysis() {
+  const btn = document.getElementById('analyzeBtn');
+  btn.textContent = '⏳ جاري التحليل...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.style.display = 'none';
+    const resultsEl = document.getElementById('aiResults');
+    const s = sessions[activeSessionIndex];
+    document.getElementById('aiSummary').innerHTML = `<strong>${s.title}</strong><br><br>${aiResponses[0]} ${aiResponses[1]} ${aiResponses[2]}`;
+    document.getElementById('aiKeyPoints').innerHTML = `<ol style="padding-right:18px; line-height:2.2;"><li>فهم المفهوم الأساسي وتطبيقاته</li><li>التمييز بين الحالات المختلفة للمسألة</li><li>تطبيق الصيغ على أمثلة متنوعة</li><li>مراجعة الحل والتحقق من صحة الإجابة</li></ol>`;
+    document.getElementById('aiTranscript').innerHTML = transcriptLines.map(l => `
+      <div class="transcript-line" onclick="Toast.info('القفز إلى ${l.ts}')">
+        <span class="transcript-ts">${l.ts}</span>
+        <span>${l.text}</span>
+      </div>`).join('');
+    resultsEl.style.display = 'block';
+    // Add initial chat message
+    document.getElementById('aiChat').innerHTML = `<div class="ai-chat-msg"><div class="ai-chat-avatar">🤖</div><div class="ai-chat-bubble">مرحباً ${student?.firstName}! سأساعدك في فهم محتوى هذه الجلسة. ما سؤالك؟</div></div>`;
+  }, 2000);
+}
+
+let aiChatHistory = [];
+function askAI() {
+  const input = document.getElementById('aiQuestion');
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+
+  const chat = document.getElementById('aiChat');
+  chat.innerHTML += `<div class="ai-chat-msg user"><div class="ai-chat-avatar">أ</div><div class="ai-chat-bubble">${q}</div></div>`;
+  chat.innerHTML += `<div class="ai-chat-msg" id="typingMsg"><div class="ai-chat-avatar">🤖</div><div class="ai-chat-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;
+  chat.scrollTop = chat.scrollHeight;
+
+  const mockAnswers = [
+    'هذا سؤال ممتاز! المفهوم الذي تسأل عنه يتعلق بالجلسة مباشرةً. الإجابة المختصرة هي...',
+    'بناءً على محتوى الجلسة، يمكنني القول أن هذا المفهوم يُطبَّق بالطريقة التالية...',
+    'نعم، هذا صحيح! وللتوسع في الفهم، يمكنك مراجعة الدقيقة ٣:٤٥ من الجلسة.'
+  ];
+
+  setTimeout(() => {
+    document.getElementById('typingMsg')?.remove();
+    const answer = mockAnswers[Math.floor(Math.random() * mockAnswers.length)];
+    chat.innerHTML += `<div class="ai-chat-msg"><div class="ai-chat-avatar">🤖</div><div class="ai-chat-bubble">${answer}</div></div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 1500);
+}
+
+// ── Session Quiz ───────────────────────────────────
+const quizQuestions = [
+  { q: 'ما هي نتيجة اشتقاق x²؟', options: ['x', '2x', '2', 'x³'], correct: 1 },
+  { q: 'النهاية هي القيمة التي تقترب منها الدالة.', options: ['صح', 'خطأ'], correct: 0 },
+];
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function startSessionQuiz() {
+  quizIndex = 0; quizScore = 0; quizAnswered = false;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = quizQuestions[quizIndex];
+  document.getElementById('quizArea').innerHTML = `
+    <div style="margin-bottom:var(--spacing-md);font-size:var(--font-size-xs);color:var(--color-text-muted);">سؤال ${quizIndex+1} من ${quizQuestions.length}</div>
+    <div class="progress" style="margin-bottom:var(--spacing-lg);"><div class="progress-bar" style="width:${((quizIndex)/quizQuestions.length)*100}%"></div></div>
+    <h3 style="font-size:var(--font-size-md);font-weight:700;color:var(--color-text-heading);margin-bottom:var(--spacing-md);">${q.q}</h3>
+    ${q.options.map((opt, i) => `
+      <div class="quiz-option" id="qopt_${i}" onclick="answerQuiz(${i})">
+        <input type="radio" name="qopt"> <span>${opt}</span>
+      </div>`).join('')}
+  `;
+}
+
+function answerQuiz(selected) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizIndex];
+  if (selected === q.correct) quizScore++;
+
+  document.querySelectorAll('.quiz-option').forEach((el, i) => {
+    if (i === q.correct) el.classList.add('correct');
+    else if (i === selected && i !== q.correct) el.classList.add('wrong');
+  });
+
+  setTimeout(() => {
+    quizIndex++;
+    if (quizIndex < quizQuestions.length) { quizAnswered = false; renderQuizQuestion(); }
+    else showQuizResult();
+  }, 1200);
+}
+
+function showQuizResult() {
+  const pct = Math.round((quizScore / quizQuestions.length) * 100);
+  document.getElementById('quizArea').innerHTML = `
+    <div style="text-align:center; padding:var(--spacing-2xl) 0;">
+      <div style="font-size:64px; margin-bottom:var(--spacing-md);">${pct >= 60 ? '🎉' : '😞'}</div>
+      <h3 style="font-size:32px; font-weight:900; color:var(--color-text-heading);">${pct}٪</h3>
+      <p style="color:var(--color-text-muted); margin:var(--spacing-sm) 0 var(--spacing-lg);">${quizScore} من ${quizQuestions.length} إجابات صحيحة • ${pct >= 60 ? 'نجحت!' : 'حاول مرة أخرى'}</p>
+      <button class="btn btn-primary" onclick="startSessionQuiz()">إعادة الاختبار</button>
+    </div>
+  `;
+  Toast[pct >= 60 ? 'success' : 'warning'](`نتيجتك: ${pct}٪`, 'انتهى الاختبار');
+}
+
+// ── Notes ──────────────────────────────────────────
+function addNote() {
+  const text = document.getElementById('newNoteText').value.trim();
+  if (!text) { Toast.error('اكتب ملاحظتك أولاً'); return; }
+  const s = sessions[activeSessionIndex];
+  const minutes = Math.floor((videoProgress / 100) * (s?.duration || 60));
+  const seconds = Math.floor(Math.random() * 60);
+  const ts = `${minutes}:${String(seconds).padStart(2,'0')}`;
+
+  const list = document.getElementById('sessionNotesList');
+  const noteEl = document.createElement('div');
+  noteEl.className = 'note-item';
+  noteEl.innerHTML = `
+    <div class="note-timestamp" onclick="Toast.info('القفز إلى ${ts}')">⏱ ${ts}</div>
+    <div class="note-text">${text}</div>
+  `;
+  list.prepend(noteEl);
+  document.getElementById('newNoteText').value = '';
+  Toast.success('تمّت إضافة الملاحظة');
+}
+
+function renderSessionNotes(sessionId) {
+  const notes = DB.getStudentNotes(DB.currentStudent).filter(n => n.sessionId === sessionId);
+  const list = document.getElementById('sessionNotesList');
+  if (!notes.length) {
+    list.innerHTML = `<div style="text-align:center; color:var(--color-text-muted); padding:var(--spacing-lg);"><div style="font-size:32px; margin-bottom:8px;">📓</div><p>لا توجد ملاحظات لهذه الجلسة</p></div>`;
+    return;
+  }
+  list.innerHTML = notes.map(n => `
+    <div class="note-item">
+      <div class="note-timestamp" onclick="Toast.info('القفز إلى ${n.timestamp}')">⏱ ${n.timestamp}</div>
+      <div class="note-text">${n.text}</div>
+    </div>`).join('');
+}
+
+// ── Init ───────────────────────────────────────────
+if (!course) {
+  document.body.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:16px;"><div style="font-size:48px;">😕</div><h2>الكورس غير موجود</h2><a href="my-courses.html" class="btn btn-primary">العودة لكورساتي</a></div>`;
+} else {
+  renderPlaylist();
+  loadSession(activeSessionIndex);
+}
+</script>
+</body></html>

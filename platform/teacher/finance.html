@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المالية — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+      <a href="exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+      <a href="schedule.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/></svg><span class="sidebar-link-label">الجدول الزمني</span></a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="sidebar-link-label">المالية</span><span class="sidebar-link-badge" style="background:var(--color-warning);">٢</span></a>
+      <a href="settings.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span class="sidebar-link-label">الإعدادات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div><div class="sidebar-user-role">معلم</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title">المالية</div><div class="page-breadcrumb-sub">تقارير وإدارة المدفوعات</div></div>
+      </div>
+      <div class="global-search"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/></svg><input type="text" placeholder="بحث..."></div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <a href="../login.html" class="btn btn-ghost btn-sm">خروج</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-info"><h1>المالية</h1><p>إدارة المدفوعات والتقارير المالية</p></div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary btn-sm" onclick="Toast.info('جاري تصدير تقرير مالي...')"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تصدير التقرير</button>
+          <button class="btn btn-primary btn-sm" onclick="Modal.open('addPaymentModal')"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>تسجيل دفعة</button>
+        </div>
+      </div>
+
+      <!-- Financial KPI Cards -->
+      <div class="grid-4 mb-lg" id="finStatsRow"></div>
+
+      <!-- Charts Row -->
+      <div class="finance-charts mb-lg">
+        <div class="card">
+          <div class="card-header"><div><h2 class="card-title">الدخل الشهري</h2><div class="card-subtitle">بالجنيه المصري</div></div><span class="badge badge-green">إجمالي الدخل</span></div>
+          <div class="chart-wrapper" style="height:220px;"><canvas id="incomeBarChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">حالة الدفعات</h2></div>
+          <div class="chart-wrapper" style="height:220px;"><canvas id="paymentStatusChart"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">الدخل بالكورس</h2></div>
+          <div class="chart-wrapper" style="height:220px;"><canvas id="courseIncomeChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Overdue Alert -->
+      <div id="overdueAlert" style="display:none;" class="mb-lg"></div>
+
+      <!-- Tabs -->
+      <div class="tabs mb-md">
+        <div class="tab-list" id="finTabs">
+          <button class="tab active" onclick="switchFinTab('all', this)">كل الدفعات</button>
+          <button class="tab" onclick="switchFinTab('paid', this)">مدفوعة</button>
+          <button class="tab" onclick="switchFinTab('overdue', this)">متأخرة <span class="badge badge-red" style="margin-right:4px;" id="overdueTabBadge">٠</span></button>
+          <button class="tab" onclick="switchFinTab('pending', this)">معلقة</button>
+        </div>
+      </div>
+
+      <div class="search-filter-bar">
+        <div class="search-input-wrapper"><div class="search-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input type="text" class="search-input" placeholder="ابحث باسم الطالب..." id="paymentSearch" oninput="filterPayments()"></div>
+        <select class="filter-select" id="coursePayFilter" onchange="filterPayments()"><option value="">كل الكورسات</option></select>
+        <select class="filter-select" id="methodFilter" onchange="filterPayments()"><option value="">كل الطرق</option><option>بطاقة ائتمانية</option><option>تحويل بنكي</option><option>نقداً</option></select>
+      </div>
+
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>الكورس</th>
+              <th>المبلغ</th>
+              <th>التاريخ</th>
+              <th>طريقة الدفع</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="paymentsTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav"><div class="bottom-nav-items">
+    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكورسات</span></a>
+    <a href="students.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>الطلاب</span></a>
+    <a href="finance.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>المالية</span></a>
+    <a href="settings.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span></a>
+  </div></nav>
+</div>
+
+<!-- ADD PAYMENT MODAL -->
+<div class="modal-overlay" id="addPaymentModal" style="display:none;">
+  <div class="modal modal-sm">
+    <div class="modal-header"><div class="modal-title">تسجيل دفعة جديدة</div><button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label required">الطالب</label><select class="form-select" id="pmStudent"></select></div>
+      <div class="form-group"><label class="form-label required">الكورس</label><select class="form-select" id="pmCourse"></select></div>
+      <div class="form-group"><label class="form-label required">المبلغ (ج.م)</label><input type="number" class="form-input" id="pmAmount" placeholder="٨٥٠"></div>
+      <div class="form-group"><label class="form-label">طريقة الدفع</label><select class="form-select" id="pmMethod"><option>بطاقة ائتمانية</option><option>تحويل بنكي</option><option>نقداً</option></select></div>
+      <div class="form-group"><label class="form-label">ملاحظات</label><input type="text" class="form-input" id="pmNotes" placeholder="ملاحظات اختيارية..."></div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-modal-close>إلغاء</button><button class="btn btn-primary" onclick="savePayment()">تسجيل الدفعة</button></div>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/skeleton.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script src="../js/components/chart-helpers.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+const teacher = DB.getTeacher(DB.currentTeacher);
+const tCourses = DB.courses.filter(c => teacher.courses.includes(c.id));
+const tPayments = DB.payments.filter(p => teacher.courses.includes(p.courseId));
+
+// Stats
+const totalIncome = tPayments.filter(p=>p.status==='paid').reduce((a,p)=>a+p.amount,0);
+const overdueAmt = tPayments.filter(p=>p.status==='overdue').reduce((a,p)=>a+p.amount,0);
+const overdueCount = tPayments.filter(p=>p.status==='overdue').length;
+const pendingCount = tPayments.filter(p=>p.status==='pending').length;
+
+document.getElementById('finStatsRow').innerHTML = [
+  { label:'إجمالي الدخل', val:DB.formatCurrency(totalIncome), icon:'💰', color:'green', sub:'كل الوقت' },
+  { label:'هذا الشهر', val:DB.formatCurrency(DB.getThisMonthIncome()||850), icon:'📅', color:'blue', sub:'+١٨٪ عن الشهر الماضي' },
+  { label:'متأخرة التحصيل', val:DB.formatCurrency(overdueAmt), icon:'⚠️', color:'red', sub:`${overdueCount} دفعة متأخرة` },
+  { label:'معلقة المراجعة', val:pendingCount, icon:'⏳', color:'amber', sub:'تحتاج مراجعة' },
+].map(s=>`<div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">${s.label}</span><div class="stat-card-icon ${s.color}">${s.icon}</div></div><div class="stat-card-value" style="font-size:${String(s.val).length>10?'var(--font-size-xl)':'var(--font-size-2xl)'};">${s.val}</div><div class="stat-card-change neutral">${s.sub}</div></div>`).join('');
+
+// Overdue alert
+if (overdueCount > 0) {
+  document.getElementById('overdueAlert').style.display = 'block';
+  document.getElementById('overdueAlert').innerHTML = `<div class="alert alert-warning" style="display:flex;align-items:center;gap:var(--spacing-md);padding:var(--spacing-md) var(--spacing-lg);border-radius:var(--radius-lg);background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.3);">
+    <span style="font-size:20px;">⚠️</span>
+    <div style="flex:1;"><strong style="color:var(--color-warning);">تنبيه:</strong> يوجد <strong>${overdueCount}</strong> دفعة متأخرة بإجمالي <strong>${DB.formatCurrency(overdueAmt)}</strong> — يُنصح بإرسال تذكيرات للطلاب المعنيين</div>
+    <button class="btn btn-sm btn-warning" onclick="sendOverdueReminders()">إرسال تذكيرات</button>
+  </div>`;
+}
+
+document.getElementById('overdueTabBadge').textContent = overdueCount;
+
+// Course filter
+const cpf = document.getElementById('coursePayFilter');
+tCourses.forEach(c => { const o=document.createElement('option'); o.value=c.id; o.textContent=c.title; cpf.appendChild(o); });
+
+// Modal selects
+const pmSt = document.getElementById('pmStudent');
+DB.students.forEach(s => { const o=document.createElement('option'); o.value=s.id; o.textContent=s.name; pmSt.appendChild(o); });
+const pmCo = document.getElementById('pmCourse');
+tCourses.forEach(c => { const o=document.createElement('option'); o.value=c.id; o.textContent=c.title; pmCo.appendChild(o); });
+
+let currentTab = 'all';
+
+function switchFinTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('#finTabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  filterPayments();
+}
+
+function filterPayments() {
+  const q = document.getElementById('paymentSearch').value.toLowerCase();
+  const courseId = document.getElementById('coursePayFilter').value;
+  const method = document.getElementById('methodFilter').value;
+  let filtered = tPayments.filter(p => {
+    const s = DB.getStudent(p.studentId);
+    const matches = (!q || s?.name.includes(q)) && (!courseId||p.courseId===courseId) && (!method||p.method===method);
+    if (currentTab==='all') return matches;
+    return matches && p.status===currentTab;
+  });
+  renderPayments(filtered);
+}
+
+function renderPayments(payments) {
+  const tbody = document.getElementById('paymentsTableBody');
+  if (!payments.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--color-text-muted);">لا توجد مدفوعات</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = payments.map(p => {
+    const s = DB.getStudent(p.studentId);
+    const c = DB.getCourse(p.courseId);
+    return `<tr>
+      <td><div class="table-avatar"><div class="avatar-placeholder sm">${s?.initials||'؟'}</div><div><div class="table-name">${s?.name||'غير معروف'}</div><div class="table-sub">${s?.email||''}</div></div></div></td>
+      <td><div style="display:flex;align-items:center;gap:6px;"><span>${c?.thumb||'📚'}</span><span style="font-size:var(--font-size-xs);">${c?.title||''}</span></div></td>
+      <td style="font-weight:700;font-size:var(--font-size-md);color:var(--color-text-heading);">${DB.formatCurrency(p.amount)}</td>
+      <td style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${DB.formatDate(p.date)}</td>
+      <td style="font-size:var(--font-size-xs);">${p.method}</td>
+      <td><span class="badge badge-${DB.statusColor[p.status]}">${DB.statusLabel[p.status]}</span></td>
+      <td>
+        <div class="action-menu">
+          <button class="action-menu-trigger"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+          <div class="action-dropdown">
+            <div class="action-dropdown-item" onclick="Toast.info('جاري إرسال الإيصال...')">إرسال إيصال</div>
+            ${p.status==='overdue'?`<div class="action-dropdown-item" onclick="sendReminder('${p.studentId}')">إرسال تذكير</div>`:''}
+            ${p.status==='pending'?`<div class="action-dropdown-item" onclick="approvePayment('${p.id}')">قبول الدفعة</div>`:''}
+          </div>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function sendOverdueReminders() {
+  Toast.success(`تم إرسال تذكيرات لـ ${overdueCount} طلاب`, 'إرسال تذكيرات');
+}
+
+function sendReminder(studentId) {
+  const s = DB.getStudent(studentId);
+  Toast.info(`تم إرسال تذكير لـ ${s?.name}`);
+}
+
+function approvePayment(id) {
+  Toast.success('تم قبول الدفعة وتسجيلها');
+}
+
+function savePayment() {
+  const amount = document.getElementById('pmAmount').value;
+  if (!amount) { Toast.error('يرجى إدخال المبلغ'); return; }
+  setTimeout(() => {
+    Modal.closeEl(document.getElementById('addPaymentModal'));
+    Toast.success(`تم تسجيل دفعة بقيمة ${Number(amount).toLocaleString('ar-EG')} ج.م`);
+  }, 800);
+}
+
+// Charts
+setTimeout(() => {
+  // Income bar chart
+  new Chart(document.getElementById('incomeBarChart'), {
+    type: 'bar',
+    data: {
+      labels: DB.monthlyIncome.slice(-6).map(m=>m.month.split(' ')[0]),
+      datasets: [{ label:'الدخل', data: DB.monthlyIncome.slice(-6).map(m=>m.amount), backgroundColor:'rgba(14,165,233,0.7)', borderRadius:6 }]
+    },
+    options: { responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{grid:{display:false}},y:{ticks:{callback:v=>v.toLocaleString('ar-EG')+'ج'}}}}
+  });
+
+  // Payment status donut
+  const paid = tPayments.filter(p=>p.status==='paid').length;
+  const overdue2 = tPayments.filter(p=>p.status==='overdue').length;
+  const pending2 = tPayments.filter(p=>p.status==='pending').length;
+  createDonutChart('paymentStatusChart', ['مدفوعة','متأخرة','معلقة'], [paid,overdue2,pending2], ['#10B981','#F43F5E','#F59E0B']);
+
+  // Course income donut
+  const courseIncome = tCourses.map(c => tPayments.filter(p=>p.courseId===c.id&&p.status==='paid').reduce((a,p)=>a+p.amount,0));
+  createDonutChart('courseIncomeChart', tCourses.map(c=>c.title.split(' ')[0]), courseIncome, ['#1E3A8A','#0EA5E9','#10B981','#7C3AED','#F59E0B']);
+}, 100);
+
+filterPayments();
+</script>
+</body></html>

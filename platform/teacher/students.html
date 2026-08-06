@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الطلاب — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+      <a href="exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+      <a href="assessments.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="sidebar-link-label">التقييمات</span></a>
+      <a href="schedule.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="sidebar-link-label">الجدول الزمني</span></a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="sidebar-link-label">المالية</span></a>
+      <a href="settings.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span class="sidebar-link-label">الإعدادات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div><div class="sidebar-user-role">معلم</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title">الطلاب</div><div class="page-breadcrumb-sub">إدارة جميع طلابك</div></div>
+      </div>
+      <div class="global-search"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="بحث..." id="globalSearch"></div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <a href="../login.html" class="btn btn-ghost btn-sm">خروج</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-info"><h1>الطلاب</h1><p id="studentCountLabel">إجمالي ١٢ طالب</p></div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary btn-sm" onclick="exportStudents()"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تصدير</button>
+          <button class="btn btn-primary btn-sm" onclick="Modal.open('addStudentModal')"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>إضافة طالب</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-4 mb-lg" id="studentStatsRow"></div>
+
+      <!-- Filters -->
+      <div class="search-filter-bar">
+        <div class="search-input-wrapper"><div class="search-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input type="text" class="search-input" placeholder="ابحث بالاسم أو البريد..." id="studentSearch" oninput="filterStudents()"></div>
+        <select class="filter-select" id="courseFilter" onchange="filterStudents()"><option value="">كل الكورسات</option></select>
+        <select class="filter-select" id="statusStudentFilter" onchange="filterStudents()"><option value="">كل الحالات</option><option value="active">نشط</option><option value="inactive">غير نشط</option></select>
+        <select class="filter-select" id="gradeFilter" onchange="filterStudents()"><option value="">كل المستويات</option><option value="high">ممتاز (٩٠٪+)</option><option value="mid">جيد (٧٠-٩٠٪)</option><option value="low">يحتاج دعم (أقل من ٧٠٪)</option></select>
+      </div>
+
+      <!-- Students Table -->
+      <div class="table-container">
+        <table class="table" id="studentsTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+              <th>الطالب</th>
+              <th>الكورسات</th>
+              <th>الحضور</th>
+              <th>متوسط الدرجات</th>
+              <th>الحالة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"><tr><td colspan="7" style="padding:40px;text-align:center;"><div style="display:flex;flex-direction:column;gap:12px;align-items:center;">${Array(5).fill('<div class="skeleton" style="height:13px;width:100%;border-radius:6px;"></div>').join('')}</div></td></tr></tbody>
+        </table>
+      </div>
+
+      <!-- Bulk Actions -->
+      <div class="bulk-actions" id="bulkActions" style="display:none;">
+        <span id="selectedCount">٠</span> طلاب محددين
+        <button class="btn btn-sm btn-secondary" onclick="sendBulkMessage()"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>إرسال رسالة</button>
+        <button class="btn btn-sm btn-danger" onclick="removeSelected()"><svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>إزالة المحددين</button>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav"><div class="bottom-nav-items">
+    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكورسات</span></a>
+    <a href="students.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>الطلاب</span></a>
+    <a href="finance.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>المالية</span></a>
+    <a href="settings.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span></a>
+  </div></nav>
+</div>
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal-overlay" id="addStudentModal" style="display:none;">
+  <div class="modal modal-lg">
+    <div class="modal-header"><div class="modal-title">إضافة طالب جديد</div><button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label required">الاسم الأول</label><input type="text" class="form-input" placeholder="يوسف" id="newStFirstName"></div>
+        <div class="form-group"><label class="form-label required">اسم العائلة</label><input type="text" class="form-input" placeholder="محمود" id="newStLastName"></div>
+        <div class="form-group"><label class="form-label required">البريد الإلكتروني</label><input type="email" class="form-input" placeholder="yousef@email.com" id="newStEmail"></div>
+        <div class="form-group"><label class="form-label">رقم الهاتف</label><input type="tel" class="form-input" placeholder="05XXXXXXXX" id="newStPhone"></div>
+        <div class="form-group"><label class="form-label">الجنس</label><select class="form-select" id="newStGender"><option>ذكر</option><option>أنثى</option></select></div>
+        <div class="form-group"><label class="form-label">تاريخ الميلاد</label><input type="date" class="form-input" id="newStDob"></div>
+        <div class="form-group"><label class="form-label">ولي الأمر</label><input type="text" class="form-input" placeholder="اسم ولي الأمر" id="newStGuardian"></div>
+        <div class="form-group"><label class="form-label">هاتف ولي الأمر</label><input type="tel" class="form-input" placeholder="05XXXXXXXX" id="newStGuardianPhone"></div>
+        <div class="form-group" style="grid-column:1/-1"><label class="form-label">الكورسات المسجّل فيها</label>
+          <div id="courseCheckboxes" style="display:flex;flex-wrap:wrap;gap:var(--spacing-sm);margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-secondary" data-modal-close>إلغاء</button><button class="btn btn-primary" onclick="saveStudent()">حفظ الطالب</button></div>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/skeleton.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+const teacher = DB.getTeacher(DB.currentTeacher);
+const tCourses = DB.courses.filter(c => teacher.courses.includes(c.id));
+let allStudents = DB.students;
+let selectedIds = new Set();
+
+// Stats
+const statsEl = document.getElementById('studentStatsRow');
+const active = allStudents.filter(s => s.status === 'active').length;
+const avgAtt = Math.round(allStudents.reduce((a,s)=>a+s.totalAttendance,0)/allStudents.length);
+const avgGrd = Math.round(allStudents.reduce((a,s)=>a+s.avgGrade,0)/allStudents.length);
+const overdue = DB.getOverduePayments().length;
+const miniStats = [
+  { label:'إجمالي الطلاب', val:allStudents.length, icon:'👥', color:'blue' },
+  { label:'نشطون', val:active, icon:'✅', color:'green' },
+  { label:'متوسط الحضور', val:avgAtt+'٪', icon:'📅', color:'amber' },
+  { label:'متأخرون في الدفع', val:overdue, icon:'⚠️', color:'red' },
+];
+statsEl.innerHTML = miniStats.map(s=>`<div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">${s.label}</span><div class="stat-card-icon ${s.color}">${s.icon}</div></div><div class="stat-card-value">${s.val}</div></div>`).join('');
+
+// Course filter options
+const cf = document.getElementById('courseFilter');
+tCourses.forEach(c => { const o = document.createElement('option'); o.value=c.id; o.textContent=c.title; cf.appendChild(o); });
+
+// Course checkboxes in modal
+const cbEl = document.getElementById('courseCheckboxes');
+tCourses.forEach(c => {
+  cbEl.innerHTML += `<label style="display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--color-border);border-radius:var(--radius-full);cursor:pointer;font-size:var(--font-size-xs);"><input type="checkbox" value="${c.id}"> ${c.thumb} ${c.title}</label>`;
+});
+
+function filterStudents() {
+  const q = document.getElementById('studentSearch').value.toLowerCase();
+  const course = document.getElementById('courseFilter').value;
+  const status = document.getElementById('statusStudentFilter').value;
+  const grade = document.getElementById('gradeFilter').value;
+
+  let filtered = allStudents.filter(s =>
+    (s.name.includes(q)||s.email.includes(q)) &&
+    (!status || s.status===status) &&
+    (!course || s.courses.includes(course)) &&
+    (!grade || (grade==='high'&&s.avgGrade>=90)||(grade==='mid'&&s.avgGrade>=70&&s.avgGrade<90)||(grade==='low'&&s.avgGrade<70))
+  );
+  renderStudents(filtered);
+}
+
+function renderStudents(students) {
+  const tbody = document.getElementById('studentsTableBody');
+  if (!students.length) {
+    tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state"><div class="empty-state-icon">🔍</div><h3 class="empty-state-title">لا توجد نتائج</h3></div></td></tr>`;
+    return;
+  }
+  tbody.innerHTML = students.map(s => {
+    const sc = DB.getStudentCourses(s.id);
+    const payments = DB.getStudentPayments(s.id);
+    const hasOverdue = payments.some(p => p.status==='overdue');
+    return `<tr>
+      <td><input type="checkbox" class="student-cb" value="${s.id}" onchange="updateSelection(this)"></td>
+      <td>
+        <div class="table-avatar">
+          <div class="avatar-placeholder sm">${s.initials}</div>
+          <div>
+            <div class="table-name">${s.name}${hasOverdue?'<span class="badge badge-red" style="margin-right:6px;font-size:10px;">متأخر</span>':''}</div>
+            <div class="table-sub">${s.email}</div>
+          </div>
+        </div>
+      </td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap;">${sc.slice(0,2).map(c=>`<span style="font-size:10px;padding:2px 8px;background:rgba(var(--color-primary-rgb),0.08);border-radius:var(--radius-full);color:var(--color-primary);">${c.thumb}</span>`).join('')}${sc.length>2?`<span style="font-size:10px;color:var(--color-text-muted);">+${sc.length-2}</span>`:''}</div></td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="progress" style="width:60px;"><div class="progress-bar" style="width:${s.totalAttendance}%"></div></div>
+          <span style="font-size:var(--font-size-xs);font-weight:600;">${s.totalAttendance}٪</span>
+        </div>
+      </td>
+      <td>
+        <span style="font-size:var(--font-size-md);font-weight:700;color:${s.avgGrade>=90?'var(--color-success)':s.avgGrade>=70?'var(--color-warning)':'var(--color-danger)'};">${s.avgGrade}٪</span>
+      </td>
+      <td><span class="badge badge-${DB.statusColor[s.status]}">${DB.statusLabel[s.status]}</span></td>
+      <td>
+        <div class="action-menu">
+          <button class="action-menu-trigger"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+          <div class="action-dropdown">
+            <div class="action-dropdown-item" onclick="window.location.href='student-profile.html?id=${s.id}'"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>عرض الملف</div>
+            <div class="action-dropdown-item" onclick="Toast.info('جاري فتح الرسالة...')"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>إرسال رسالة</div>
+            <div class="action-dropdown-divider"></div>
+            <div class="action-dropdown-item danger" onclick="removeStudent('${s.id}')"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>إزالة</div>
+          </div>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function updateSelection(cb) {
+  if (cb.checked) selectedIds.add(cb.value);
+  else selectedIds.delete(cb.value);
+  const count = selectedIds.size;
+  document.getElementById('selectedCount').textContent = count;
+  document.getElementById('bulkActions').style.display = count > 0 ? 'flex' : 'none';
+}
+
+function toggleSelectAll() {
+  const checked = document.getElementById('selectAll').checked;
+  document.querySelectorAll('.student-cb').forEach(cb => {
+    cb.checked = checked;
+    updateSelection(cb);
+  });
+}
+
+async function removeStudent(id) {
+  const ok = await Modal.confirm({ title:'إزالة الطالب', message:'هل تريد إزالة هذا الطالب من جميع الكورسات؟', confirmText:'إزالة', type:'danger' });
+  if (ok) Toast.success('تم إزالة الطالب');
+}
+
+function exportStudents() { Toast.info('جاري تصدير بيانات الطلاب كملف Excel...'); }
+function sendBulkMessage() { Toast.info(`سيتم إرسال رسالة لـ ${selectedIds.size} طلاب`); }
+function removeSelected() { Toast.warning(`سيتم إزالة ${selectedIds.size} طلاب`); }
+
+function saveStudent() {
+  const fn = document.getElementById('newStFirstName').value.trim();
+  const ln = document.getElementById('newStLastName').value.trim();
+  const em = document.getElementById('newStEmail').value.trim();
+  if (!fn||!ln||!em) { Toast.error('يرجى ملء الحقول المطلوبة'); return; }
+  setTimeout(() => {
+    Modal.closeEl(document.getElementById('addStudentModal'));
+    Toast.success(`تم إضافة الطالب ${fn} ${ln} بنجاح`);
+  }, 800);
+}
+
+// Init
+setTimeout(() => renderStudents(allStudents), 1200);
+</script>
+</body></html>

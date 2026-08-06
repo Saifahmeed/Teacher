@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ملف الطالب — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body><div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon">م</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+    </nav>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title" id="studentTitleHeader">ملف الطالب</div></div>
+      </div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <a href="students.html" class="btn btn-ghost btn-sm">رجوع للطلاب</a>
+      </div>
+    </header>
+
+    <main class="page-content" id="profileContent">
+      <!-- Loaded dynamically -->
+    </main>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script src="../js/components/chart-helpers.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const params = new URLSearchParams(window.location.search);
+const studentId = params.get('id') || 'S1';
+const st = DB.getStudent(studentId);
+
+if (!st) {
+  document.getElementById('profileContent').innerHTML = `<div class="empty-state"><h3>الطالب غير موجود</h3><a href="students.html" class="btn btn-primary">عودة</a></div>`;
+} else {
+  document.getElementById('studentTitleHeader').textContent = st.name;
+  const sCourses = DB.getStudentCourses(st.id);
+
+  let html = `
+    <!-- Header -->
+    <div style="background:var(--color-bg-elevated); padding:var(--spacing-2xl) var(--spacing-lg); border-radius:var(--radius-xl); border:1px solid var(--color-border); margin-bottom:var(--spacing-lg); display:flex; gap:var(--spacing-xl); align-items:center;">
+      <div class="avatar-placeholder lg">${st.initials}</div>
+      <div style="flex:1;">
+        <h1 style="font-size:32px; font-weight:900; color:var(--color-text-heading); margin-bottom:var(--spacing-sm);">${st.name}</h1>
+        <div style="display:flex; gap:var(--spacing-lg); font-size:var(--font-size-sm); color:var(--color-text-secondary);">
+          <span>📧 ${st.email}</span>
+          <span>📞 ${st.phone}</span>
+          <span>🏫 ${st.parentPhone} (ولي الأمر)</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:var(--spacing-sm);">
+        <button class="btn btn-primary" onclick="Toast.info('مراسلة الطالب')">مراسلة</button>
+        <button class="btn btn-outline" onclick="Toast.info('تحميل التقرير')">تحميل تقرير كامل</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="grid-4 mb-lg">
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">متوسط الدرجات</span><div class="stat-card-icon blue">📊</div></div><div class="stat-card-value">${st.avgGrade}٪</div></div>
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">الحضور</span><div class="stat-card-icon green">✅</div></div><div class="stat-card-value">${st.attendance}٪</div></div>
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">الكورسات</span><div class="stat-card-icon amber">📚</div></div><div class="stat-card-value">${st.courses.length}</div></div>
+      <div class="stat-card"><div class="stat-card-header"><span class="stat-card-label">تاريخ التسجيل</span><div class="stat-card-icon teal">📅</div></div><div class="stat-card-value" style="font-size:var(--font-size-lg);">${DB.formatDateShort(st.joinDate)}</div></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-lg);">
+      <!-- Courses -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">الكورسات المسجل بها</h2></div>
+        <div>
+          ${sCourses.map(c => `
+            <div style="padding:var(--spacing-md); border-bottom:1px solid var(--color-border); display:flex; gap:var(--spacing-md); align-items:center;">
+              <div style="width:40px; height:40px; border-radius:var(--radius-md); background:linear-gradient(135deg,${c.color},${c.color}99); display:flex; align-items:center; justify-content:center;">${c.thumb}</div>
+              <div style="flex:1;">
+                <div style="font-weight:700;">${c.title}</div>
+                <div style="font-size:var(--font-size-xs); color:var(--color-text-muted);">${c.category}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="card">
+        <div class="card-header"><h2 class="card-title">مستوى الأداء (آخر 6 أشهر)</h2></div>
+        <div style="height:250px; position:relative;"><canvas id="performanceChart"></canvas></div>
+      </div>
+    </div>
+  `;
+  document.getElementById('profileContent').innerHTML = html;
+
+  setTimeout(() => {
+    const ctx = document.getElementById('performanceChart')?.getContext('2d');
+    if(ctx) {
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+          datasets: [{
+            label: 'متوسط الدرجات',
+            data: [75, 80, 85, 82, 88, st.avgGrade],
+            borderColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim(),
+            backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim() + '33',
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: ChartHelpers.commonOptions()
+      });
+    }
+  }, 100);
+}
+</script>
+</body></html>

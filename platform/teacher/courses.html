@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الكورسات — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon">م</div>
+      <span class="sidebar-logo-text">منصة المعلم</span>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">القائمة الرئيسية</div>
+      <a href="dashboard.html" class="sidebar-link" data-tooltip="الرئيسية"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="courses.html" class="sidebar-link active" data-tooltip="الكورسات"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">الكورسات</span></a>
+      <a href="students.html" class="sidebar-link" data-tooltip="الطلاب"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-link-label">الطلاب</span></a>
+      <a href="exams.html" class="sidebar-link" data-tooltip="الاختبارات"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">الاختبارات</span></a>
+      <a href="assessments.html" class="sidebar-link" data-tooltip="التقييمات"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="sidebar-link-label">التقييمات</span></a>
+      <a href="schedule.html" class="sidebar-link" data-tooltip="الجدول"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="sidebar-link-label">الجدول الزمني</span></a>
+      <div class="sidebar-section-label">الإدارة</div>
+      <a href="finance.html" class="sidebar-link" data-tooltip="المالية"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="sidebar-link-label">المالية</span></a>
+      <a href="settings.html" class="sidebar-link" data-tooltip="الإعدادات"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="sidebar-link-label">الإعدادات</span></a>
+    </nav>
+    <div class="sidebar-user"><div class="sidebar-user-avatar-placeholder">أم</div><div class="sidebar-user-info"><div class="sidebar-user-name">أ. أحمد محمود</div><div class="sidebar-user-role">معلم</div></div></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right">
+        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+        <div class="page-breadcrumb"><div class="page-breadcrumb-title">الكورسات</div><div class="page-breadcrumb-sub">إدارة جميع كورساتك</div></div>
+      </div>
+      <div class="global-search"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="بحث..." id="globalSearch" oninput="filterCourses()"></div>
+      <div class="top-header-left">
+        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
+        <a href="../login.html" class="btn btn-ghost btn-sm">خروج</a>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div class="page-header">
+        <div class="page-header-info"><h1>الكورسات</h1><p>لديك <strong id="courseCount">٠</strong> كورس</p></div>
+        <div class="page-header-actions">
+          <div class="view-toggle">
+            <button class="view-toggle-btn active" id="gridBtn" onclick="setView('grid')" aria-label="عرض شبكي"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></button>
+            <button class="view-toggle-btn" id="listBtn" onclick="setView('list')" aria-label="عرض قائمة"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
+          </div>
+          <button class="btn btn-primary" onclick="openAddCourse()">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            إضافة كورس
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="search-filter-bar">
+        <div class="search-input-wrapper">
+          <div class="search-icon"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <input type="text" class="search-input" placeholder="ابحث باسم الكورس..." id="courseSearch" oninput="filterCourses()">
+        </div>
+        <select class="filter-select" id="statusFilter" onchange="filterCourses()">
+          <option value="">كل الحالات</option>
+          <option value="active">نشط</option>
+          <option value="draft">مسودة</option>
+          <option value="archived">مؤرشف</option>
+        </select>
+        <select class="filter-select" id="sortFilter" onchange="filterCourses()">
+          <option value="date">الأحدث أولاً</option>
+          <option value="students">الأكثر طلاباً</option>
+          <option value="name">الاسم</option>
+          <option value="price">السعر</option>
+        </select>
+      </div>
+
+      <!-- Courses Grid -->
+      <div id="coursesContainer" class="grid-auto animate-fade-in"></div>
+
+      <!-- List View (hidden by default) -->
+      <div id="coursesListContainer" class="table-container" style="display:none;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>الكورس</th>
+              <th>الحالة</th>
+              <th>الطلاب</th>
+              <th>الجلسات</th>
+              <th>السعر</th>
+              <th>التاريخ</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="coursesTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav"><div class="bottom-nav-items">
+    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
+    <a href="courses.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>الكورسات</span></a>
+    <a href="students.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>الطلاب</span></a>
+    <a href="finance.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>المالية</span></a>
+    <a href="settings.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/></svg><span>الإعدادات</span></a>
+  </div></nav>
+</div>
+
+<!-- ADD COURSE MODAL -->
+<div class="modal-overlay" id="addCourseModal" style="display:none;">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <div class="modal-title">إضافة كورس جديد</div>
+      <button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div>
+          <div class="form-group">
+            <label class="form-label required" for="newTitle">اسم الكورس</label>
+            <input type="text" id="newTitle" class="form-input" placeholder="مثال: رياضيات المرحلة الثانوية">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newDesc">وصف الكورس</label>
+            <textarea id="newDesc" class="form-textarea" placeholder="اكتب وصفاً موجزاً عن محتوى الكورس..."></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label required" for="newPrice">السعر (ج.م)</label>
+              <input type="number" id="newPrice" class="form-input" placeholder="٨٥٠">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newMaxStudents">الحد الأقصى للطلاب</label>
+              <input type="number" id="newMaxStudents" class="form-input" placeholder="٣٠">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="newStart">تاريخ البداية</label>
+              <input type="date" id="newStart" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newEnd">تاريخ النهاية</label>
+              <input type="date" id="newEnd" class="form-input">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="newLevel">المستوى</label>
+              <select id="newLevel" class="form-select">
+                <option>ابتدائي</option>
+                <option>متوسط</option>
+                <option selected>ثانوي</option>
+                <option>مبتدئ</option>
+                <option>متقدم</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="newAge">الفئة العمرية</label>
+              <input type="text" id="newAge" class="form-input" placeholder="١٤-١٨ سنة">
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label class="form-label">صورة الكورس</label>
+            <div class="file-upload" id="courseImageUpload" onclick="document.getElementById('courseImgInput').click()">
+              <div class="file-upload-icon">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="file-upload-text">اضغط أو اسحب الصورة هنا</div>
+              <div class="file-upload-hint">PNG، JPG، WebP — حتى ٢ ميغابايت</div>
+              <input type="file" id="courseImgInput" accept="image/*" style="display:none" onchange="previewCourseImg(event)">
+            </div>
+            <div id="courseImgPreview" style="display:none;margin-top:8px;">
+              <img id="courseImgEl" style="width:100%;height:150px;object-fit:cover;border-radius:var(--radius-md);">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="newCategory">الفئة</label>
+            <select id="newCategory" class="form-select">
+              <option>رياضيات</option>
+              <option>علوم</option>
+              <option>لغات</option>
+              <option>علوم إنسانية</option>
+              <option>تكنولوجيا</option>
+              <option>فنون</option>
+              <option>أخرى</option>
+            </select>
+          </div>
+          <div class="toggle-wrapper form-group">
+            <div class="toggle"><input type="checkbox" id="newPreTest"><div class="toggle-track"></div></div>
+            <label class="toggle-label" for="newPreTest">يتطلب اختباراً قبلياً</label>
+          </div>
+          <div class="toggle-wrapper form-group">
+            <div class="toggle"><input type="checkbox" id="newPublish" checked><div class="toggle-track"></div></div>
+            <label class="toggle-label" for="newPublish">نشر الكورس فوراً</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-modal-close>إلغاء</button>
+      <button class="btn btn-primary" onclick="saveCourse()">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><polyline points="20 6 9 17 4 12"/></svg>
+        حفظ الكورس
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/modal.js"></script>
+<script src="../js/components/skeleton.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+let currentView = 'grid';
+const teacher = DB.getTeacher(DB.currentTeacher);
+let allCourses = DB.courses.filter(c => teacher.courses.includes(c.id));
+
+function renderCourses(courses) {
+  const container = document.getElementById('coursesContainer');
+  const tableBody = document.getElementById('coursesTableBody');
+  document.getElementById('courseCount').textContent = courses.length.toLocaleString('ar-EG');
+
+  if (courses.length === 0) {
+    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-state-icon">📚</div>
+      <h3 class="empty-state-title">لا توجد كورسات</h3>
+      <p class="empty-state-desc">لم يتم العثور على كورسات تطابق بحثك</p>
+      <button class="btn btn-primary" onclick="openAddCourse()">إضافة أول كورس</button>
+    </div>`;
+    tableBody.innerHTML = '';
+    return;
+  }
+
+  // Grid view
+  container.innerHTML = courses.map(course => {
+    const pct = Math.round((course.completedSessions / course.sessions) * 100) || 0;
+    return `
+    <div class="course-card reveal" onclick="window.location.href='course-detail.html?id=${course.id}'">
+      <div class="course-card-thumb" style="background:linear-gradient(135deg,${course.color},${course.color}88);">${course.thumb}</div>
+      <div class="course-card-body">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-xs);">
+          <span class="badge badge-${DB.statusColor[course.status]}">${DB.statusLabel[course.status]}</span>
+          <div class="action-menu">
+            <button class="action-menu-trigger" aria-label="خيارات" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </button>
+            <div class="action-dropdown">
+              <div class="action-dropdown-item" onclick="window.location.href='course-detail.html?id=${course.id}'"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>عرض الكورس</div>
+              <div class="action-dropdown-item" onclick="Toast.info('جاري فتح التعديل...')"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>تعديل</div>
+              <div class="action-dropdown-divider"></div>
+              <div class="action-dropdown-item danger" onclick="archiveCourse('${course.id}')"><svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>أرشفة</div>
+            </div>
+          </div>
+        </div>
+        <h3 class="course-card-title">${course.title}</h3>
+        <p class="course-card-desc">${course.desc}</p>
+        <div class="progress-label"><span>${course.completedSessions} جلسة مكتملة</span><span>${pct}٪</span></div>
+        <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
+      </div>
+      <div class="course-card-footer">
+        <div class="course-card-meta">
+          <span class="course-card-meta-item"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>${course.students.length} طالب</span>
+          <span class="course-card-meta-item"><svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>${course.sessions} جلسة</span>
+        </div>
+        <span style="font-size:var(--font-size-sm);font-weight:800;color:var(--color-primary);">${DB.formatCurrency(course.price)}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Table view
+  tableBody.innerHTML = courses.map(course => `
+    <tr onclick="window.location.href='course-detail.html?id=${course.id}'" style="cursor:pointer;">
+      <td>
+        <div class="table-avatar">
+          <div style="width:40px;height:40px;border-radius:var(--radius-sm);background:linear-gradient(135deg,${course.color},${course.color}88);display:flex;align-items:center;justify-content:center;font-size:18px;">${course.thumb}</div>
+          <div><div class="table-name">${course.title}</div><div class="table-sub">${course.category}</div></div>
+        </div>
+      </td>
+      <td><span class="badge badge-${DB.statusColor[course.status]}">${DB.statusLabel[course.status]}</span></td>
+      <td>${course.students.length}</td>
+      <td>${course.completedSessions}/${course.sessions}</td>
+      <td>${DB.formatCurrency(course.price)}</td>
+      <td>${DB.formatDateShort(course.startDate)}</td>
+      <td>
+        <div class="action-menu">
+          <button class="action-menu-trigger" onclick="event.stopPropagation()"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+          <div class="action-dropdown">
+            <div class="action-dropdown-item" onclick="window.location.href='course-detail.html?id=${course.id}'">عرض</div>
+            <div class="action-dropdown-item" onclick="Toast.info('تعديل...')">تعديل</div>
+            <div class="action-dropdown-item danger" onclick="archiveCourse('${course.id}')">أرشفة</div>
+          </div>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+
+  // Reveal animations
+  setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed')), 100);
+}
+
+function filterCourses() {
+  const q = document.getElementById('courseSearch').value.toLowerCase();
+  const status = document.getElementById('statusFilter').value;
+  const sort = document.getElementById('sortFilter').value;
+
+  let filtered = allCourses.filter(c =>
+    c.title.includes(q) || c.desc.includes(q) || c.category.includes(q)
+  );
+
+  if (status) filtered = filtered.filter(c => c.status === status);
+
+  filtered.sort((a, b) => {
+    if (sort === 'students') return b.students.length - a.students.length;
+    if (sort === 'name') return a.title.localeCompare(b.title, 'ar');
+    if (sort === 'price') return b.price - a.price;
+    return new Date(b.startDate) - new Date(a.startDate);
+  });
+
+  renderCourses(filtered);
+}
+
+function setView(view) {
+  currentView = view;
+  document.getElementById('coursesContainer').style.display = view === 'grid' ? 'grid' : 'none';
+  document.getElementById('coursesListContainer').style.display = view === 'list' ? 'block' : 'none';
+  document.getElementById('gridBtn').classList.toggle('active', view === 'grid');
+  document.getElementById('listBtn').classList.toggle('active', view === 'list');
+}
+
+function openAddCourse() {
+  Modal.open('addCourseModal');
+}
+
+function previewCourseImg(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('courseImgEl').src = url;
+  document.getElementById('courseImgPreview').style.display = 'block';
+  document.getElementById('courseImageUpload').style.display = 'none';
+}
+
+async function archiveCourse(id) {
+  const ok = await Modal.confirm({ title:'أرشفة الكورس', message:'هل تريد أرشفة هذا الكورس؟ لن يتمكن الطلاب من الوصول إليه.', confirmText:'أرشفة', type:'danger' });
+  if (ok) Toast.success('تم أرشفة الكورس', 'تمّ الأمر');
+}
+
+function saveCourse() {
+  const title = document.getElementById('newTitle').value.trim();
+  if (!title) { Toast.error('الرجاء إدخال اسم الكورس'); return; }
+  const btn = event.target;
+  btn.classList.add('loading');
+  setTimeout(() => {
+    btn.classList.remove('loading');
+    Modal.closeEl(document.getElementById('addCourseModal'));
+    Toast.success('تم إضافة الكورس بنجاح! 🎉', title);
+  }, 1200);
+}
+
+// Initial render with skeleton
+document.getElementById('coursesContainer').innerHTML = Skeleton.cards(6);
+setTimeout(() => renderCourses(allCourses), 1200);
+</script>
+</body>
+</html>
