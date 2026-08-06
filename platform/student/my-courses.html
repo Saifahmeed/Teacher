@@ -1,102 +1,193 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>كورساتي — منصة المعلم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
 </head>
-<body data-portal="student"><div class="app-shell">
-  <aside class="sidebar" id="sidebar">
-    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon" style="background:var(--gradient-success);">ط</div><span class="sidebar-logo-text">منصة المعلم</span></a>
-    <nav class="sidebar-nav">
-      <div class="sidebar-section-label">منطقتي</div>
-      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
-      <a href="my-courses.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">كورساتي</span></a>
-      <a href="my-exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">اختباراتي</span></a>
-      <a href="notes.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span class="sidebar-link-label">ملاحظاتي</span></a>
-      <div class="sidebar-section-label">الحساب</div>
-      <a href="profile.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sidebar-link-label">ملفي الشخصي</span></a>
-      <a href="support.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="sidebar-link-label">الدعم</span></a>
-    </nav>
-    <div class="sidebar-user"><div class="avatar-placeholder sm" style="background:var(--gradient-success);" id="sidebarInitials">يم</div><div class="sidebar-user-info"><div class="sidebar-user-name" id="sidebarName">يوسف محمود</div><div class="sidebar-user-role">طالب نشط</div></div></div>
-    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
-  </aside>
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
-  <div class="main-content" id="mainContent">
-    <header class="top-header">
-      <div class="top-header-right">
-        <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
-        <div class="page-breadcrumb"><div class="page-breadcrumb-title">كورساتي</div><div class="page-breadcrumb-sub">تابع تقدمك في التعلم</div></div>
-      </div>
-      <div class="top-header-left">
-        <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button>
-        <a href="../login.html" class="btn btn-ghost btn-sm">خروج</a>
-      </div>
-    </header>
 
-    <main class="page-content">
-      <div class="page-header"><div class="page-header-info"><h1>كورساتي</h1><p>استمر في رحلة التعلم</p></div></div>
-
-      <!-- Tabs: in-progress / all -->
-      <div class="tabs mb-md">
-        <div class="tab-list">
-          <button class="tab active" onclick="renderCourses('all',this)">الكل</button>
-          <button class="tab" onclick="renderCourses('progress',this)">قيد التعلم</button>
-          <button class="tab" onclick="renderCourses('completed',this)">مكتملة</button>
+<body data-portal="student">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="../index.html" class="sidebar-logo">
+        <div class="sidebar-logo-icon" style="background:var(--gradient-success);">ط</div><span
+          class="sidebar-logo-text">منصة المعلم</span>
+      </a>
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">منطقتي</div>
+        <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            fill="none">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg><span class="sidebar-link-label">الرئيسية</span></a>
+        <a href="my-courses.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2" fill="none">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg><span class="sidebar-link-label">كورساتي</span></a>
+        <a href="my-exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            fill="none">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg><span class="sidebar-link-label">اختباراتي</span></a>
+        <a href="notes.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            fill="none">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg><span class="sidebar-link-label">ملاحظاتي</span></a>
+        <div class="sidebar-section-label">الحساب</div>
+        <a href="profile.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            fill="none">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg><span class="sidebar-link-label">ملفي الشخصي</span></a>
+        <a href="support.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            fill="none">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg><span class="sidebar-link-label">الدعم</span></a>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar-placeholder sm" style="background:var(--gradient-success);" id="sidebarInitials">يم</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name" id="sidebarName">يوسف محمود</div>
+          <div class="sidebar-user-role">طالب نشط</div>
         </div>
       </div>
-      <div class="grid-auto" id="coursesGrid"></div>
-    </main>
+      <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2" fill="none">
+          <polyline points="15 18 9 12 15 6" />
+        </svg><span>طيّ القائمة</span></div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="main-content" id="mainContent">
+      <header class="top-header">
+        <div class="top-header-right">
+          <button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="2" fill="none">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg></button>
+          <div class="page-breadcrumb">
+            <div class="page-breadcrumb-title">كورساتي</div>
+            <div class="page-breadcrumb-sub">تابع تقدمك في التعلم</div>
+          </div>
+        </div>
+        <div class="top-header-left">
+          <button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16"
+              stroke="currentColor" stroke-width="2" fill="none">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor"
+              stroke-width="2" fill="none" style="display:none">
+              <circle cx="12" cy="12" r="5" />
+            </svg></button>
+          <a href="../login.html" class="btn btn-ghost btn-sm">خروج</a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-info">
+            <h1>كورساتي</h1>
+            <p>استمر في رحلة التعلم</p>
+          </div>
+        </div>
+
+        <!-- Tabs: in-progress / all -->
+        <div class="tabs mb-md">
+          <div class="tab-list">
+            <button class="tab active" onclick="renderCourses('all',this)">الكل</button>
+            <button class="tab" onclick="renderCourses('progress',this)">قيد التعلم</button>
+            <button class="tab" onclick="renderCourses('completed',this)">مكتملة</button>
+          </div>
+        </div>
+        <div class="grid-auto" id="coursesGrid"></div>
+      </main>
+    </div>
+    <nav class="bottom-nav">
+      <div class="bottom-nav-items">
+        <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22"
+            stroke="currentColor" stroke-width="2" fill="none">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg><span>الرئيسية</span></a>
+        <a href="my-courses.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22"
+            stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg><span>كورساتي</span></a>
+        <a href="my-exams.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22"
+            stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg><span>اختباراتي</span></a>
+        <a href="notes.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22"
+            stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+          </svg><span>ملاحظاتي</span></a>
+        <a href="support.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22"
+            stroke="currentColor" stroke-width="2" fill="none">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          </svg><span>الدعم</span></a>
+      </div>
+    </nav>
   </div>
-  <nav class="bottom-nav"><div class="bottom-nav-items">
-    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
-    <a href="my-courses.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>كورساتي</span></a>
-    <a href="my-exams.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>اختباراتي</span></a>
-    <a href="notes.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg><span>ملاحظاتي</span></a>
-    <a href="support.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg><span>الدعم</span></a>
-  </div></nav>
-</div>
 
-<script src="../js/data/mock-data.js"></script>
-<script src="../js/components/toast.js"></script>
-<script src="../js/components/sidebar.js"></script>
-<script>
-if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
-const student = DB.getStudent(DB.currentStudent);
-if (student) {
-  document.getElementById('sidebarName').textContent = student.name;
-  document.getElementById('sidebarInitials').textContent = student.initials;
-}
-const myCourses = DB.getStudentCourses(student.id);
+  <script src="../js/data/mock-data.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/sidebar.js"></script>
+  <script>
+    if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    const student = DB.getStudent(DB.currentStudent);
+    if (student) {
+      document.getElementById('sidebarName').textContent = student.name;
+      document.getElementById('sidebarInitials').textContent = student.initials;
+    }
+    const myCourses = DB.getStudentCourses(student.id);
 
-function renderCourses(filter, btn) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
+    function renderCourses(filter, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
 
-  const grid = document.getElementById('coursesGrid');
-  const filtered = myCourses.filter(c => {
-    const sessions = DB.getCourseSessions(c.id);
-    const completed = sessions.filter(s => s.status === 'completed').length;
-    const pct = Math.round((completed / sessions.length) * 100) || 0;
-    if (filter === 'progress') return pct > 0 && pct < 100;
-    if (filter === 'completed') return pct >= 100;
-    return true;
-  });
+      const grid = document.getElementById('coursesGrid');
+      const filtered = myCourses.filter(c => {
+        const sessions = DB.getCourseSessions(c.id);
+        const completed = sessions.filter(s => s.status === 'completed').length;
+        const pct = Math.round((completed / sessions.length) * 100) || 0;
+        if (filter === 'progress') return pct > 0 && pct < 100;
+        if (filter === 'completed') return pct >= 100;
+        return true;
+      });
 
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon">📚</div><h3 class="empty-state-title">لا توجد كورسات</h3></div>`;
-    return;
-  }
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-state-icon">📚</div><h3 class="empty-state-title">لا توجد كورسات</h3></div>`;
+        return;
+      }
 
-  grid.innerHTML = filtered.map(course => {
-    const sessions = DB.getCourseSessions(course.id);
-    const completedCount = sessions.filter(s => s.status === 'completed').length;
-    const pct = Math.round((completedCount / course.sessions) * 100) || 0;
-    const teacher = DB.getTeacher(course.teacherId);
-    return `
-      <div class="card reveal" style="overflow:hidden; cursor:pointer;" onclick="window.location.href='course-content.html?id=${course.id}'">
+      grid.innerHTML = filtered.map(course => {
+        const sessions = DB.getCourseSessions(course.id);
+        const completedCount = sessions.filter(s => s.status === 'completed').length;
+        const pct = Math.round((completedCount / course.sessions) * 100) || 0;
+        const teacher = DB.getTeacher(course.teacherId);
+        return `
+      <div class="card reveal" style="overflow:hidden; cursor:pointer;" onclick="window.location.href='course-player.html?id=${course.id}'">
         <div style="height:150px; background:linear-gradient(135deg,${course.color},${course.color}88); display:flex; align-items:center; justify-content:center; font-size:56px; margin:-var(--spacing-lg) -var(--spacing-lg) var(--spacing-md) -var(--spacing-lg); position:relative;">
           ${course.thumb}
           ${pct === 100 ? '<div style="position:absolute;top:10px;left:10px;background:rgba(16,185,129,0.9);color:white;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;">✅ مكتمل</div>' : ''}
@@ -109,15 +200,17 @@ function renderCourses(filter, btn) {
           <span>${completedCount} من ${course.sessions} جلسة</span><span>${pct}٪</span>
         </div>
         <div class="progress" style="margin-bottom:var(--spacing-md);"><div class="progress-bar" style="width:${pct}%"></div></div>
-        <button class="btn btn-primary btn-sm" style="width:100%;" onclick="event.stopPropagation();window.location.href='course-content.html?id=${course.id}'">
+        <button class="btn btn-primary btn-sm" style="width:100%;" onclick="event.stopPropagation();window.location.href='course-player.html?id=${course.id}'">
           ${pct === 0 ? 'ابدأ التعلم' : pct === 100 ? 'مراجعة الكورس' : 'استمر'}
         </button>
       </div>
     `;
-  }).join('');
-  setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed')), 50);
-}
+      }).join('');
+      setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('revealed')), 50);
+    }
 
-renderCourses('all', document.querySelector('.tab'));
-</script>
-</body></html>
+    renderCourses('all', document.querySelector('.tab'));
+  </script>
+</body>
+
+</html>

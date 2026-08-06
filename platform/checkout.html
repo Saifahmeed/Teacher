@@ -1,205 +1,547 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>إتمام الدفع — منصة المعلم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
   <style>
-    body { background: var(--color-bg-secondary); }
-    .checkout-wrapper { max-width: 960px; margin: 0 auto; padding: var(--spacing-xl) var(--spacing-md); }
-    .checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: var(--spacing-lg); }
-    .card-input-icon { position:relative; }
-    .card-input-icon input { padding-left: 48px; }
-    .card-input-icon .card-type { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:20px; }
-    .trust-badges { display:flex; gap:var(--spacing-md); align-items:center; flex-wrap:wrap; margin-top:var(--spacing-md); }
-    .trust-badge { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--color-text-muted); }
-    .promo-row { display:flex; gap:var(--spacing-sm); }
-    .success-overlay { position:fixed; inset:0; background:var(--color-bg-primary); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:999; text-align:center; }
-    .confetti-emoji { font-size:80px; animation: bounceIn 0.5s ease; margin-bottom:var(--spacing-lg); }
-    @keyframes bounceIn { 0%{transform:scale(0)} 70%{transform:scale(1.1)} 100%{transform:scale(1)} }
-    @media(max-width:768px) { .checkout-grid { grid-template-columns:1fr; } }
+    /* CSS Variables Fallback (in case your external files fail to load) */
+    :root {
+      --color-primary: #3b82f6;
+      --color-bg-primary: #1e293b;
+      --color-bg-secondary: #0f172a;
+      --color-bg-elevated: #1e293b;
+      --color-text-primary: #f8fafc;
+      --color-text-secondary: #cbd5e1;
+      --color-text-muted: #94a3b8;
+      --color-text-heading: #ffffff;
+      --color-border: rgba(255, 255, 255, 0.1);
+      --color-success: #10b981;
+      --color-danger: #ef4444;
+      --color-warning: #f59e0b;
+
+      --spacing-sm: 8px;
+      --spacing-md: 16px;
+      --spacing-lg: 24px;
+      --spacing-xl: 32px;
+
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+
+      --font-size-xs: 12px;
+      --font-size-sm: 14px;
+      --font-size-md: 16px;
+      --font-size-lg: 18px;
+      --font-size-2xl: 24px;
+    }
+
+    /* Reset & Base Settings */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--color-bg-primary), var(--color-bg-secondary));
+      font-family: 'Cairo', sans-serif;
+      color: var(--color-text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    /* Layout & Utilities */
+    .mb-md {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .checkout-wrapper {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: var(--spacing-xl);
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--spacing-lg);
+      align-items: start;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: var(--spacing-lg);
+    }
+
+    .card-header {
+      margin-bottom: var(--spacing-md);
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: var(--spacing-sm);
+    }
+
+    .card-title {
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--color-text-heading);
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: var(--spacing-sm);
+      font-size: var(--font-size-sm);
+      color: var(--color-text-secondary);
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-text-primary);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .form-input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .form-input:focus {
+      border-color: var(--color-primary);
+      outline: none;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), #10B981);
+      border: none;
+      color: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--color-primary);
+      color: #fff;
+    }
+
+    /* Specific Components */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+    }
+
+    .card-input-icon {
+      position: relative;
+    }
+
+    .card-input-icon .form-input {
+      padding-left: 40px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .card-input-icon .card-type {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+
+    .trust-badge {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toggle-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    /* Success Overlay */
+    .success-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      text-align: center;
+      color: #fff;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .success-overlay.show {
+      display: flex;
+    }
+
+    .confetti-emoji {
+      font-size: 80px;
+      animation: bounceIn 0.5s ease;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0);
+      }
+
+      70% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media(max-width:768px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-wrapper {
+        padding: var(--spacing-md);
+        margin: 1rem;
+      }
+    }
   </style>
 </head>
+
 <body>
-<!-- Success overlay -->
-<div class="success-overlay" id="successOverlay">
-  <div class="confetti-emoji">🎉</div>
-  <h1 style="font-size:32px;font-weight:900;margin-bottom:var(--spacing-sm);">تمّ الدفع بنجاح!</h1>
-  <p style="color:var(--color-text-muted);margin-bottom:var(--spacing-lg);">مرحباً! يمكنك الآن الوصول لمحتوى الكورس كاملاً.</p>
-  <a href="student/dashboard.html" class="btn btn-primary btn-lg">ابدأ التعلم الآن 🚀</a>
-</div>
+  <!-- Success overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="confetti-emoji">🎉</div>
+    <h1 style="font-size:32px;font-weight:900;margin-bottom:var(--spacing-sm);">تمّ الدفع بنجاح!</h1>
+    <p style="color:var(--color-text-muted);margin-bottom:var(--spacing-lg);">مرحباً! يمكنك الآن الوصول لمحتوى الكورس
+      كاملاً.</p>
+    <a href="#" class="btn btn-primary" style="padding: 12px 24px; font-size: var(--font-size-lg);">ابدأ التعلم الآن
+      🚀</a>
+  </div>
 
-<header style="background:var(--color-bg-elevated);border-bottom:1px solid var(--color-border);padding:var(--spacing-md) var(--spacing-xl);display:flex;align-items:center;justify-content:space-between;">
-  <a href="index.html" style="font-size:var(--font-size-lg);font-weight:900;color:var(--color-primary);text-decoration:none;">منصة المعلم</a>
-  <div style="display:flex;align-items:center;gap:6px;font-size:var(--font-size-sm);color:var(--color-text-muted);">🔒 دفع آمن بتشفير SSL</div>
-</header>
+  <header
+    style="background:rgba(0,0,0,0.2); border-bottom:1px solid var(--color-border); padding:var(--spacing-md) var(--spacing-xl); display:flex; align-items:center; justify-content:space-between;">
+    <a href="#" style="font-size:var(--font-size-lg); font-weight:900; color:var(--color-primary);">منصة المعلم</a>
+    <div
+      style="display:flex; align-items:center; gap:6px; font-size:var(--font-size-sm); color:var(--color-text-muted);">
+      🔒 دفع آمن بتشفير SSL
+    </div>
+  </header>
 
-<div class="checkout-wrapper">
-  <div style="margin-bottom:var(--spacing-lg);"><a href="index.html" style="color:var(--color-text-muted);font-size:var(--font-size-sm);">← العودة</a></div>
-  <h1 style="font-size:var(--font-size-2xl);font-weight:900;margin-bottom:var(--spacing-lg);">إتمام الشراء</h1>
+  <div class="checkout-wrapper">
+    <div style="margin-bottom:var(--spacing-lg);">
+      <a href="#" style="color:var(--color-text-muted); font-size:var(--font-size-sm);">← العودة</a>
+    </div>
+    <h1 style="font-size:var(--font-size-2xl); font-weight:900; margin-bottom:var(--spacing-lg);">إتمام الشراء</h1>
 
-  <div class="checkout-grid">
-    <!-- Payment Form -->
-    <div>
-      <div class="card mb-md">
-        <div class="card-header"><h2 class="card-title">معلومات الدفع</h2></div>
-
-        <div class="form-group">
-          <label class="form-label required">رقم البطاقة</label>
-          <div class="card-input-icon">
-            <input type="text" class="form-input" id="cardNum" placeholder="١٢٣٤ ٥٦٧٨ ٩٠١٢ ٣٤٥٦" maxlength="19" oninput="formatCard(this)">
-            <div class="card-type" id="cardType">💳</div>
+    <div class="checkout-grid">
+      <!-- Payment Form -->
+      <div>
+        <div class="card mb-md">
+          <div class="card-header">
+            <h2 class="card-title">معلومات الدفع</h2>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label class="form-label required">اسم حامل البطاقة</label>
-          <input type="text" class="form-input" placeholder="كما هو مكتوب على البطاقة">
-        </div>
-
-        <div class="grid-2">
           <div class="form-group">
-            <label class="form-label required">تاريخ الانتهاء</label>
-            <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this)">
-          </div>
-          <div class="form-group">
-            <label class="form-label required">CVV</label>
-            <div style="position:relative;">
-              <input type="password" class="form-input" placeholder="•••" maxlength="4">
-              <button style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--color-text-muted);" title="رمز التحقق المكون من 3-4 أرقام على ظهر البطاقة">❓</button>
+            <label class="form-label required">رقم البطاقة</label>
+            <div class="card-input-icon">
+              <input type="text" class="form-input" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19"
+                oninput="formatCard(this)">
+              <div class="card-type" id="cardType">💳</div>
             </div>
           </div>
-        </div>
 
-        <div class="toggle-wrapper">
-          <div class="toggle"><input type="checkbox" id="saveCard"><div class="toggle-track"></div></div>
-          <label class="toggle-label" for="saveCard">حفظ البطاقة للمرة القادمة</label>
-        </div>
-      </div>
-
-      <!-- Promo Code -->
-      <div class="card mb-md">
-        <div class="card-header"><h2 class="card-title">كود الخصم</h2></div>
-        <div class="promo-row">
-          <input type="text" class="form-input" id="promoInput" placeholder="أدخل كود الخصم" style="flex:1;">
-          <button class="btn btn-outline" onclick="applyPromo()">تطبيق</button>
-        </div>
-        <div id="promoMsg" style="margin-top:var(--spacing-sm);font-size:var(--font-size-sm);"></div>
-      </div>
-
-      <!-- Submit -->
-      <button class="btn btn-primary" style="width:100%;height:52px;font-size:var(--font-size-md);" onclick="processPayment()">
-        🔒 أتمّ الدفع · <span id="finalAmount">٨٥٠ ج.م</span>
-      </button>
-      <div class="trust-badges">
-        <div class="trust-badge">🔒 SSL محمي</div>
-        <div class="trust-badge">💯 ضمان استرداد ١٤ يوم</div>
-        <div class="trust-badge">🛡️ دفع آمن</div>
-      </div>
-    </div>
-
-    <!-- Order Summary -->
-    <div>
-      <div class="card" style="position:sticky;top:var(--spacing-lg);">
-        <div class="card-header"><h2 class="card-title">ملخص الطلب</h2></div>
-
-        <!-- Course card -->
-        <div style="padding:var(--spacing-md);background:var(--color-bg-secondary);border-radius:var(--radius-lg);margin-bottom:var(--spacing-lg);display:flex;gap:var(--spacing-md);align-items:center;" id="courseSummaryCard">
-          <div style="width:60px;height:60px;border-radius:var(--radius-md);background:linear-gradient(135deg,#1E3A8A,#0EA5E9);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">📐</div>
-          <div>
-            <div style="font-weight:700;font-size:var(--font-size-sm);" id="checkoutCourseTitle">رياضيات المرحلة الثانوية</div>
-            <div style="font-size:var(--font-size-xs);color:var(--color-text-muted);" id="checkoutCourseMeta">٢٤ جلسة • ٢٤٠ دقيقة</div>
-            <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--color-warning);margin-top:2px;">★★★★★ <span style="color:var(--color-text-muted);">(4.8)</span></div>
+          <div class="form-group">
+            <label class="form-label required">اسم حامل البطاقة</label>
+            <input type="text" class="form-input" placeholder="كما هو مكتوب على البطاقة">
           </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label required">تاريخ الانتهاء</label>
+              <input type="text" class="form-input" style="text-align: left; direction: ltr;" placeholder="MM/YY"
+                maxlength="5" oninput="formatExpiry(this)">
+            </div>
+            <div class="form-group">
+              <label class="form-label required">CVV</label>
+              <div style="position:relative;">
+                <input type="password" class="form-input" style="text-align: left; direction: ltr;" placeholder="•••"
+                  maxlength="4">
+                <button
+                  style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--color-text-muted);"
+                  title="رمز التحقق المكون من 3-4 أرقام على ظهر البطاقة">❓</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="toggle-wrapper">
+            <input type="checkbox" id="saveCard">
+            <span class="toggle-label" style="font-size: var(--font-size-sm); color: var(--color-text-secondary);">حفظ
+              البطاقة للمرة القادمة</span>
+          </label>
         </div>
 
-        <!-- Pricing -->
-        <div style="display:flex;flex-direction:column;gap:var(--spacing-sm);border-bottom:1px solid var(--color-border);padding-bottom:var(--spacing-md);margin-bottom:var(--spacing-md);">
-          <div style="display:flex;justify-content:space-between;font-size:var(--font-size-sm);"><span>سعر الكورس</span><span id="origPrice">٨٥٠ ج.م</span></div>
-          <div style="display:flex;justify-content:space-between;font-size:var(--font-size-sm);color:var(--color-success);display:none;" id="discountRow"><span>خصم</span><span id="discountAmt">-٠ ج.م</span></div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:var(--font-size-md);font-weight:900;color:var(--color-text-heading);">
-          <span>الإجمالي</span><span id="totalPrice">٨٥٠ ج.م</span>
+        <!-- Promo Code -->
+        <div class="card mb-md">
+          <div class="card-header">
+            <h2 class="card-title">كود الخصم</h2>
+          </div>
+          <div class="promo-row">
+            <input type="text" class="form-input" id="promoInput" placeholder="أدخل كود الخصم" style="flex:1;">
+            <button class="btn btn-outline" onclick="applyPromo()">تطبيق</button>
+          </div>
+          <div id="promoMsg" style="margin-top:var(--spacing-sm); font-size:var(--font-size-sm);"></div>
         </div>
 
-        <!-- What's included -->
-        <div style="margin-top:var(--spacing-lg);">
-          <div style="font-size:var(--font-size-xs);font-weight:700;color:var(--color-text-heading);margin-bottom:var(--spacing-sm);">ما تحصل عليه:</div>
-          ${['وصول مدى الحياة للكورس','شهادة إتمام معتمدة','تحليل AI لكل جلسة','دعم مباشر من المعلم'].map(f=>`<div style="display:flex;align-items:center;gap:8px;font-size:var(--font-size-xs);color:var(--color-text-secondary);margin-bottom:4px;">✅ ${f}</div>`).join('')}
+        <!-- Submit -->
+        <button class="btn btn-primary" style="width:100%; height:52px; font-size:var(--font-size-md);"
+          onclick="processPayment()">
+          🔒 أتمّ الدفع · <span id="finalAmount">٨٥٠ ج.م</span>
+        </button>
+
+        <div class="trust-badges">
+          <div class="trust-badge">🔒 SSL محمي</div>
+          <div class="trust-badge">💯 ضمان استرداد ١٤ يوم</div>
+          <div class="trust-badge">🛡️ دفع آمن</div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div>
+        <div class="card" style="position:sticky; top:var(--spacing-lg);">
+          <div class="card-header">
+            <h2 class="card-title">ملخص الطلب</h2>
+          </div>
+
+          <!-- Course card -->
+          <div
+            style="padding:var(--spacing-md); background:rgba(0,0,0,0.2); border-radius:var(--radius-lg); margin-bottom:var(--spacing-lg); display:flex; gap:var(--spacing-md); align-items:center;"
+            id="courseSummaryCard">
+            <div
+              style="width:60px; height:60px; border-radius:var(--radius-md); background:linear-gradient(135deg,#1E3A8A,#0EA5E9); display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0;">
+              📐</div>
+            <div>
+              <div style="font-weight:700; font-size:var(--font-size-sm); color:var(--color-text-primary);"
+                id="checkoutCourseTitle">رياضيات المرحلة الثانوية</div>
+              <div style="font-size:var(--font-size-xs); color:var(--color-text-muted);" id="checkoutCourseMeta">٢٤ جلسة
+                • ٢٤٠ دقيقة</div>
+              <div
+                style="display:flex; align-items:center; gap:4px; font-size:11px; color:var(--color-warning); margin-top:2px;">
+                ★★★★★ <span style="color:var(--color-text-muted);">(4.8)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <div
+            style="display:flex; flex-direction:column; gap:var(--spacing-sm); border-bottom:1px solid var(--color-border); padding-bottom:var(--spacing-md); margin-bottom:var(--spacing-md);">
+            <div
+              style="display:flex; justify-content:space-between; font-size:var(--font-size-sm); color:var(--color-text-secondary);">
+              <span>سعر الكورس</span>
+              <span id="origPrice">٨٥٠ ج.م</span>
+            </div>
+            <div
+              style="display:flex; justify-content:space-between; font-size:var(--font-size-sm); color:var(--color-success); display:none;"
+              id="discountRow">
+              <span>خصم</span>
+              <span id="discountAmt">-٠ ج.م</span>
+            </div>
+          </div>
+          <div
+            style="display:flex; justify-content:space-between; font-size:var(--font-size-md); font-weight:900; color:var(--color-text-heading);">
+            <span>الإجمالي</span>
+            <span id="totalPrice">٨٥٠ ج.م</span>
+          </div>
+
+          <!-- What's included (Fixed HTML Rendering) -->
+          <div style="margin-top:var(--spacing-lg);">
+            <div
+              style="font-size:var(--font-size-xs); font-weight:700; color:var(--color-text-secondary); margin-bottom:var(--spacing-sm);">
+              ما تحصل عليه:</div>
+
+            <div
+              style="display:flex; align-items:center; gap:8px; font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:6px;">
+              ✅ وصول مدى الحياة للكورس
+            </div>
+            <div
+              style="display:flex; align-items:center; gap:8px; font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:6px;">
+              ✅ شهادة إتمام معتمدة
+            </div>
+            <div
+              style="display:flex; align-items:center; gap:8px; font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:6px;">
+              ✅ تحليل AI لكل جلسة
+            </div>
+            <div
+              style="display:flex; align-items:center; gap:8px; font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:6px;">
+              ✅ دعم مباشر من المعلم
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<script src="../js/data/mock-data.js"></script>
-<script src="../js/components/toast.js"></script>
-<script>
-if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+  <!-- Fallback Mock Data in case external scripts are missing -->
+  <script>
+    window.DB = window.DB || {
+      getCourse: () => null,
+      formatCurrency: (val) => val + ' ج.م'
+    };
+    window.Toast = window.Toast || {
+      success: (msg) => alert(msg),
+      error: (msg) => alert(msg)
+    };
+  </script>
 
-const params = new URLSearchParams(window.location.search);
-const courseId = params.get('id') || 'C1';
-const course = DB.getCourse(courseId);
-let discountApplied = false;
-let finalPrice = course?.price || 850;
+  <script src="../js/data/mock-data.js"></script>
+  <script src="../js/components/toast.js"></script>
 
-if (course) {
-  document.getElementById('checkoutCourseTitle').textContent = course.title;
-  document.getElementById('checkoutCourseMeta').textContent = `${course.sessions} جلسة`;
-  document.getElementById('origPrice').textContent = DB.formatCurrency(course.price);
-  document.getElementById('totalPrice').textContent = DB.formatCurrency(course.price);
-  document.getElementById('finalAmount').textContent = DB.formatCurrency(course.price);
-  finalPrice = course.price;
-  document.getElementById('courseSummaryCard').querySelector('div:last-child').querySelector('div').textContent = course.title.substring(0,2);
-}
+  <script>
+    if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
 
-function formatCard(input) {
-  let v = input.value.replace(/\D/g,'').replace(/(\d{4})(?=\d)/g,'$1 ');
-  input.value = v;
-  const type = document.getElementById('cardType');
-  if (input.value.startsWith('4')) type.textContent = '💙'; // Visa
-  else if (input.value.startsWith('5')) type.textContent = '🟠'; // MC
-  else type.textContent = '💳';
-}
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get('id') || 'C1';
+    const course = DB.getCourse(courseId);
+    let discountApplied = false;
+    let finalPrice = course ? course.price : 850;
 
-function formatExpiry(input) {
-  let v = input.value.replace(/\D/g,'');
-  if (v.length >= 2) v = v.substring(0,2) + '/' + v.substring(2,4);
-  input.value = v;
-}
+    if (course) {
+      document.getElementById('checkoutCourseTitle').textContent = course.title;
+      document.getElementById('checkoutCourseMeta').textContent = `${course.sessions} جلسة`;
+      document.getElementById('origPrice').textContent = DB.formatCurrency(course.price);
+      document.getElementById('totalPrice').textContent = DB.formatCurrency(course.price);
+      document.getElementById('finalAmount').textContent = DB.formatCurrency(course.price);
+    }
 
-function applyPromo() {
-  const code = document.getElementById('promoInput').value.trim().toUpperCase();
-  const msg = document.getElementById('promoMsg');
-  if (code === 'SAVE20') {
-    discountApplied = true;
-    const discount = Math.round(finalPrice * 0.2);
-    const newPrice = finalPrice - discount;
-    document.getElementById('discountRow').style.display = 'flex';
-    document.getElementById('discountAmt').textContent = '-' + DB.formatCurrency(discount);
-    document.getElementById('totalPrice').textContent = DB.formatCurrency(newPrice);
-    document.getElementById('finalAmount').textContent = DB.formatCurrency(newPrice);
-    msg.innerHTML = '<span style="color:var(--color-success);">✅ تم تطبيق خصم ٢٠٪!</span>';
-    Toast.success('تم تطبيق كود الخصم SAVE20');
-  } else {
-    msg.innerHTML = '<span style="color:var(--color-danger);">❌ كود الخصم غير صحيح</span>';
-  }
-}
+    function formatCard(input) {
+      let v = input.value.replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 ');
+      input.value = v;
+      const type = document.getElementById('cardType');
+      if (input.value.startsWith('4')) type.textContent = '💙'; // Visa
+      else if (input.value.startsWith('5')) type.textContent = '🟠'; // MC
+      else type.textContent = '💳';
+    }
 
-function processPayment() {
-  const cardNum = document.getElementById('cardNum').value.replace(/\s/g,'');
-  if (cardNum.length < 16) { Toast.error('يرجى إدخال رقم البطاقة كاملاً'); return; }
-  
-  // Show loading
-  const btn = document.querySelector('button[onclick="processPayment()"]');
-  btn.textContent = '⏳ جاري المعالجة...';
-  btn.disabled = true;
+    function formatExpiry(input) {
+      let v = input.value.replace(/\D/g, '');
+      if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2, 4);
+      input.value = v;
+    }
 
-  setTimeout(() => {
-    document.getElementById('successOverlay').style.display = 'flex';
-  }, 2000);
-}
-</script>
-</body></html>
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const msg = document.getElementById('promoMsg');
+      if (code === 'SAVE20') {
+        discountApplied = true;
+        const discount = Math.round(finalPrice * 0.2);
+        const newPrice = finalPrice - discount;
+        document.getElementById('discountRow').style.display = 'flex';
+        document.getElementById('discountAmt').textContent = '-' + DB.formatCurrency(discount);
+        document.getElementById('totalPrice').textContent = DB.formatCurrency(newPrice);
+        document.getElementById('finalAmount').textContent = DB.formatCurrency(newPrice);
+        msg.innerHTML = '<span style="color:var(--color-success);">✅ تم تطبيق خصم ٢٠٪!</span>';
+        Toast.success('تم تطبيق كود الخصم SAVE20');
+      } else {
+        msg.innerHTML = '<span style="color:var(--color-danger);">❌ كود الخصم غير صحيح</span>';
+      }
+    }
+
+    function processPayment() {
+      const cardNum = document.getElementById('cardNum').value.replace(/\s/g, '');
+      if (cardNum.length < 16) { Toast.error('يرجى إدخال رقم البطاقة كاملاً'); return; }
+
+      const btn = document.querySelector('button[onclick="processPayment()"]');
+      btn.textContent = '⏳ جاري المعالجة...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('successOverlay').classList.add('show');
+      }, 2000);
+    }
+  </script>
+</body>
+
+</html>

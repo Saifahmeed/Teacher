@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجل المدفوعات — منصة المعلم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css"><link rel="stylesheet" href="../css/variables.css"><link rel="stylesheet" href="../css/animations.css"><link rel="stylesheet" href="../css/layout.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-portal="student"><div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a href="../index.html" class="sidebar-logo"><div class="sidebar-logo-icon" style="background:var(--gradient-success);">ط</div><span class="sidebar-logo-text">منصة المعلم</span></a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section-label">منطقتي</div>
+      <a href="dashboard.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span class="sidebar-link-label">الرئيسية</span></a>
+      <a href="my-courses.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span class="sidebar-link-label">كورساتي</span></a>
+      <a href="my-exams.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span class="sidebar-link-label">اختباراتي</span></a>
+      <a href="notes.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg><span class="sidebar-link-label">ملاحظاتي</span></a>
+      <div class="sidebar-section-label">الحساب</div>
+      <a href="profile.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sidebar-link-label">ملفي الشخصي</span></a>
+      <a href="payments.html" class="sidebar-link active"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span class="sidebar-link-label">مدفوعاتي</span></a>
+      <a href="support.html" class="sidebar-link"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg><span class="sidebar-link-label">الدعم</span></a>
+    </nav>
+    <div class="sidebar-user" id="sidebarUser"></div>
+    <div class="sidebar-collapse-btn" id="sidebarCollapseBtn"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="15 18 9 12 15 6"/></svg><span>طيّ القائمة</span></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="main-content" id="mainContent">
+    <header class="top-header">
+      <div class="top-header-right"><button class="header-btn" id="mobileMenuToggle"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><div class="page-breadcrumb"><div class="page-breadcrumb-title">مدفوعاتي</div><div class="page-breadcrumb-sub">سجل جميع معاملاتك المالية</div></div></div>
+      <div class="top-header-left"><button class="header-btn" data-dark-toggle><svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="display:none"><circle cx="12" cy="12" r="5"/></svg></button><a href="../login.html" class="btn btn-ghost btn-sm">خروج</a></div>
+    </header>
+    <main class="page-content">
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="page-header-info"><h1>مدفوعاتي</h1><p>سجل كامل لمعاملاتك المالية وكورساتك المشتركة</p></div>
+        <div class="page-header-actions">
+          <a href="../index.html#courses" class="btn btn-primary btn-sm">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            اشترك في كورس جديد
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid-4 mb-lg">
+        <div class="stat-card">
+          <div class="stat-card-header"><span class="stat-card-label">إجمالي المدفوع</span><div class="stat-card-icon green">💰</div></div>
+          <div class="stat-card-value" id="totalPaid">٠</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header"><span class="stat-card-label">كورسات مشتركة</span><div class="stat-card-icon blue">📚</div></div>
+          <div class="stat-card-value" id="coursesCount">٠</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header"><span class="stat-card-label">دفعات مكتملة</span><div class="stat-card-icon teal">✅</div></div>
+          <div class="stat-card-value" id="paidCount">٠</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header"><span class="stat-card-label">قيد المراجعة</span><div class="stat-card-icon amber">⏳</div></div>
+          <div class="stat-card-value" id="pendingCount">٠</div>
+        </div>
+      </div>
+
+      <!-- Payments Table -->
+      <div class="card mb-lg">
+        <div class="card-header">
+          <h2 class="card-title">سجل المدفوعات</h2>
+          <button class="btn btn-ghost btn-sm" onclick="Toast.info('جاري تحميل كشف الحساب...')">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            تحميل PDF
+          </button>
+        </div>
+        <div id="paymentsListContainer"></div>
+      </div>
+
+      <!-- Available Courses to buy -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">كورسات متاحة للاشتراك</h2>
+          <a href="../index.html#courses" class="btn btn-primary btn-sm">عرض الكل</a>
+        </div>
+        <div class="grid-auto" id="availableCoursesGrid"></div>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav"><div class="bottom-nav-items">
+    <a href="dashboard.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg><span>الرئيسية</span></a>
+    <a href="my-courses.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span>كورساتي</span></a>
+    <a href="payments.html" class="bottom-nav-item active"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg><span>مدفوعاتي</span></a>
+    <a href="profile.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>ملفي</span></a>
+    <a href="support.html" class="bottom-nav-item"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/></svg><span>الدعم</span></a>
+  </div></nav>
+</div>
+
+<script src="../js/data/mock-data.js"></script>
+<script src="../js/components/toast.js"></script>
+<script src="../js/components/sidebar.js"></script>
+<script>
+if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+
+const student = DB.getStudent(DB.currentStudent);
+const myPayments = DB.getStudentPayments(student.id);
+const myCourseIds = myPayments.map(p => p.courseId);
+
+// Sidebar user
+document.getElementById('sidebarUser').innerHTML = `<div class="avatar-placeholder sm" style="background:var(--gradient-success);">${student.initials}</div><div class="sidebar-user-info"><div class="sidebar-user-name">${student.name}</div><div class="sidebar-user-role">طالب نشط</div></div>`;
+
+// Stats
+const totalPaid = myPayments.filter(p => p.status === 'paid').reduce((s,p) => s + p.amount, 0);
+document.getElementById('totalPaid').textContent = DB.formatCurrency(totalPaid);
+document.getElementById('coursesCount').textContent = new Set(myCourseIds).size;
+document.getElementById('paidCount').textContent = myPayments.filter(p => p.status === 'paid').length;
+document.getElementById('pendingCount').textContent = myPayments.filter(p => p.status === 'pending').length;
+
+// Payments list
+const container = document.getElementById('paymentsListContainer');
+if (!myPayments.length) {
+  container.innerHTML = `<div class="empty-state"><div class="empty-state-icon">💳</div><h3 class="empty-state-title">لا توجد مدفوعات بعد</h3><p class="empty-state-desc">اشترك في كورس لبدء رحلتك التعليمية</p><a href="../index.html#courses" class="btn btn-primary">تصفح الكورسات</a></div>`;
+} else {
+  container.innerHTML = `
+    <div class="table-responsive">
+      <table class="table">
+        <thead><tr><th>الكورس</th><th>المبلغ</th><th>طريقة الدفع</th><th>التاريخ</th><th>الحالة</th><th></th></tr></thead>
+        <tbody>
+          ${myPayments.map(p => {
+            const course = DB.getCourse(p.courseId) || {title:'كورس', thumb:'📚'};
+            const statusMap = { paid:'badge-green', pending:'badge-amber', overdue:'badge-red' };
+            const labelMap = { paid:'مدفوع', pending:'قيد المراجعة', overdue:'متأخر' };
+            return `<tr>
+              <td><div style="display:flex;align-items:center;gap:var(--spacing-sm);">
+                <div style="font-size:24px;">${course.thumb||'📚'}</div>
+                <div><div style="font-weight:700;">${course.title}</div><div style="font-size:var(--font-size-xs);color:var(--color-text-muted);">${course.category||''}</div></div>
+              </div></td>
+              <td><strong>${DB.formatCurrency(p.amount)}</strong></td>
+              <td>${p.method}</td>
+              <td>${DB.formatDate(p.date)}</td>
+              <td><span class="badge ${statusMap[p.status]||'badge-gray'}">${labelMap[p.status]||p.status}</span></td>
+              <td><button class="btn btn-ghost btn-sm" onclick="Toast.info('جاري تحميل الإيصال...')">إيصال</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+// Available courses (not yet enrolled)
+const availableGrid = document.getElementById('availableCoursesGrid');
+const allCourses = DB.courses.filter(c => !myCourseIds.includes(c.id));
+if (!allCourses.length) {
+  availableGrid.innerHTML = `<div style="padding:var(--spacing-lg);color:var(--color-text-muted);text-align:center;">أنت مشترك في جميع الكورسات المتاحة! 🎉</div>`;
+} else {
+  availableGrid.innerHTML = allCourses.slice(0,4).map(c => `
+    <div class="card" style="overflow:hidden;">
+      <div style="height:100px;background:linear-gradient(135deg,${c.color},${c.color}88);display:flex;align-items:center;justify-content:center;font-size:40px;margin:-var(--spacing-lg) -var(--spacing-lg) var(--spacing-md);position:relative;">
+        ${c.thumb}
+      </div>
+      <h3 style="font-size:var(--font-size-sm);font-weight:800;color:var(--color-text-heading);margin-bottom:4px;">${c.title}</h3>
+      <div style="font-size:11px;color:var(--color-text-muted);margin-bottom:var(--spacing-md);">${c.sessions} جلسة</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-sm);">
+        <span style="font-size:var(--font-size-lg);font-weight:900;color:var(--color-primary);">${DB.formatCurrency(c.price)}</span>
+      </div>
+      <a href="../checkout.html?id=${c.id}" class="btn btn-primary btn-sm" style="width:100%;">اشترك الآن 🚀</a>
+    </div>
+  `).join('');
+}
+</script>
+</body></html>
